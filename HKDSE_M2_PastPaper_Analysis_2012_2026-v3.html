@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HKDSE M2 Past Paper Analysis (2012–2026)</title>
+<!-- KaTeX for crisp LaTeX math rendering -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="renderAllMath()"></script>
+<style>
+  :root {
+    --bg: #f4f6fa;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --primary: #1e3a8a;
+    --primary-light: #3b82f6;
+    --primary-bg: #eff6ff;
+    --sec-a-bg: #e0f2fe;
+    --sec-a-text: #0369a1;
+    --sec-a-border: #bae6fd;
+    --sec-b-bg: #fef3c7;
+    --sec-b-text: #b45309;
+    --sec-b-border: #fde68a;
+    --cat-base: #0f766e;
+    --cat-base-bg: #f0fdfa;
+    --cat-calc: #1d4ed8;
+    --cat-calc-bg: #eff6ff;
+    --cat-alg: #7c3aed;
+    --cat-alg-bg: #f5f3ff;
+    --radius: 12px;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .katex { font-size: 1.04em; }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+    color: #fff;
+    padding: 22px 20px 20px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.18);
+  }
+  .header-inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .header-title h1 {
+    margin: 0 0 6px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+  .header-title p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #cbd5e1;
+  }
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .header-stats {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .stat-pill {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(6px);
+    padding: 7px 13px;
+    border-radius: 10px;
+    text-align: center;
+    min-width: 88px;
+  }
+  .stat-pill .num {
+    display: block;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #fff;
+  }
+  .stat-pill .lbl {
+    font-size: 0.72rem;
+    color: #e2e8f0;
+  }
+
+  /* Language Switcher */
+  .lang-switch {
+    display: inline-flex;
+    background: rgba(15, 23, 42, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 10px;
+    padding: 3px;
+    gap: 3px;
+  }
+  .lang-btn {
+    border: none;
+    background: transparent;
+    color: #cbd5e1;
+    padding: 7px 14px;
+    border-radius: 7px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .lang-btn:hover { color: #fff; }
+  .lang-btn.active {
+    background: #ffffff;
+    color: var(--primary);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+  }
+
+  .container {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+
+  /* Navigation & Search Bar */
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 20px;
+    background: var(--surface);
+    padding: 12px 16px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+  .tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    padding: 9px 18px;
+    border-radius: 9px;
+    font-size: 0.93rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tab-btn:hover { background: #e2e8f0; }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    box-shadow: 0 2px 8px rgba(30, 58, 138, 0.28);
+  }
+  .search-box {
+    position: relative;
+    flex: 1;
+    min-width: 240px;
+    max-width: 400px;
+  }
+  .search-box input {
+    width: 100%;
+    padding: 9px 36px 9px 14px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-size: 0.92rem;
+    outline: none;
+    background: var(--surface-2);
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .search-box input:focus {
+    border-color: var(--primary-light);
+    background: #fff;
+  }
+  .search-clear {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: none;
+  }
+
+  /* Views */
+  .view-section { display: none; }
+  .view-section.active { display: block; }
+
+  /* Filter row */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .filter-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .filter-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-right: 4px;
+  }
+  .chip {
+    padding: 6px 12px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.83rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .chip:hover { border-color: var(--primary-light); }
+  .chip.active {
+    background: var(--primary-bg);
+    color: var(--primary);
+    border-color: var(--primary-light);
+    font-weight: 700;
+  }
+  .legend {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+  .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+  .dot-a { width: 10px; height: 10px; border-radius: 3px; background: var(--sec-a-bg); border: 1px solid var(--sec-a-text); display: inline-block; }
+  .dot-b { width: 10px; height: 10px; border-radius: 3px; background: var(--sec-b-bg); border: 1px solid var(--sec-b-text); display: inline-block; }
+
+  /* Matrix Table */
+  .table-wrap {
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  table.matrix {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.84rem;
+    min-width: 1140px;
+  }
+  table.matrix th, table.matrix td {
+    border-bottom: 1px solid var(--border);
+    border-right: 1px solid #f1f5f9;
+    padding: 8px 6px;
+    text-align: center;
+    vertical-align: middle;
+  }
+  table.matrix thead th {
+    background: #0f172a;
+    color: #fff;
+    font-weight: 600;
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    padding: 11px 6px;
+  }
+  table.matrix thead th.col-topic {
+    left: 0;
+    z-index: 4;
+    text-align: left;
+    padding-left: 14px;
+    min-width: 245px;
+  }
+  table.matrix thead th.year-th {
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  table.matrix thead th.year-th:hover {
+    background: #1e3a8a;
+  }
+  table.matrix tbody td.col-topic {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background: var(--surface);
+    text-align: left;
+    padding: 10px 14px;
+    border-right: 2px solid var(--border);
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  table.matrix tbody tr:nth-child(even) td { background: #fafcff; }
+  table.matrix tbody tr:nth-child(even) td.col-topic { background: #fafcff; }
+  table.matrix tbody tr:hover td { background: #f1f5f9; }
+  table.matrix tbody tr:hover td.col-topic { background: #eff6ff; }
+  .topic-title { font-weight: 700; color: var(--text); display: block; font-size: 0.87rem; }
+  .topic-sub { font-size: 0.74rem; color: var(--text-muted); }
+  .cat-tag {
+    display: inline-block;
+    font-size: 0.69rem;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+    margin-bottom: 3px;
+  }
+  .cat-Foundation { background: var(--cat-base-bg); color: var(--cat-base); }
+  .cat-Calculus { background: var(--cat-calc-bg); color: var(--cat-calc); }
+  .cat-Algebra { background: var(--cat-alg-bg); color: var(--cat-alg); }
+
+  .freq-badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+  .freq-full { background: #dcfce7; color: #166534; }
+  .freq-high { background: #e0f2fe; color: #075985; }
+  .freq-med { background: #f1f5f9; color: #475569; }
+
+  .q-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    align-items: center;
+    justify-content: center;
+  }
+  .q-pill {
+    display: inline-block;
+    padding: 3px 7px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 0.78rem;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: transform 0.12s, box-shadow 0.12s;
+    min-width: 38px;
+  }
+  .q-pill:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+  }
+  .q-pill.sec-A {
+    background: var(--sec-a-bg);
+    color: var(--sec-a-text);
+    border-color: var(--sec-a-border);
+  }
+  .q-pill.sec-B {
+    background: var(--sec-b-bg);
+    color: var(--sec-b-text);
+    border-color: var(--sec-b-border);
+  }
+  .empty-dash { color: #cbd5e1; font-size: 0.85rem; }
+
+  /* Topic Explorer Layout */
+  .explorer-grid {
+    display: grid;
+    grid-template-columns: 315px 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .explorer-grid { grid-template-columns: 1fr; }
+  }
+  .side-panel {
+    background: var(--surface);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    padding: 14px;
+  }
+  .side-cat-title {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin: 12px 0 6px 4px;
+    letter-spacing: 0.5px;
+  }
+  .side-cat-title:first-child { margin-top: 2px; }
+  .topic-nav-btn {
+    width: 100%;
+    text-align: left;
+    padding: 9px 12px;
+    margin-bottom: 4px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.86rem;
+    color: var(--text);
+    transition: all 0.15s;
+  }
+  .topic-nav-btn:hover { background: var(--surface-2); border-color: var(--border); }
+  .topic-nav-btn.active {
+    background: var(--primary-bg);
+    color: var(--primary);
+    border-color: var(--primary-light);
+    font-weight: 700;
+  }
+  .topic-nav-count {
+    font-size: 0.74rem;
+    padding: 2px 7px;
+    border-radius: 10px;
+    background: #e2e8f0;
+    color: #334155;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .topic-nav-btn.active .topic-nav-count {
+    background: var(--primary);
+    color: #fff;
+  }
+
+  .main-panel {
+    background: var(--surface);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    padding: 22px;
+  }
+  .panel-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 16px;
+    margin-bottom: 18px;
+  }
+  .panel-header h2 { margin: 4px 0; font-size: 1.32rem; color: var(--primary); }
+  .panel-header .en-sub { font-size: 0.88rem; color: var(--text-muted); }
+
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .kpi-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .kpi-card .k-val { font-size: 1.25rem; font-weight: 800; color: var(--primary); }
+  .kpi-card .k-lbl { font-size: 0.78rem; color: var(--text-muted); }
+
+  .timeline-strip {
+    display: grid;
+    grid-template-columns: repeat(15, 1fr);
+    gap: 4px;
+    margin-bottom: 20px;
+  }
+  @media (max-width: 720px) {
+    .timeline-strip { grid-template-columns: repeat(5, 1fr); }
+  }
+  .tl-year {
+    text-align: center;
+    padding: 7px 2px;
+    border-radius: 7px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    border: 1px solid var(--border);
+    background: #f8fafc;
+    color: #94a3b8;
+  }
+  .tl-year.hit {
+    background: #dbeafe;
+    border-color: #60a5fa;
+    color: #1e3a8a;
+    cursor: pointer;
+  }
+  .tl-year.hit:hover { background: #bfdbfe; }
+  .tl-year.hit.selected {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  /* Year Selector Bar */
+  .year-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+    background: var(--surface);
+    padding: 14px 16px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .year-btn {
+    padding: 8px 15px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .year-btn:hover { border-color: var(--primary-light); background: var(--primary-bg); }
+  .year-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  /* Question Cards */
+  .q-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 14px;
+  }
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 15px 16px;
+    transition: box-shadow 0.15s, border-color 0.15s;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    overflow-x: auto;
+  }
+  .q-card:hover {
+    border-color: #93c5fd;
+    box-shadow: 0 4px 14px rgba(30, 58, 138, 0.08);
+  }
+  .q-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .q-card-id {
+    font-weight: 800;
+    font-size: 1rem;
+    color: var(--text);
+  }
+  .q-card-meta {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .badge-sec {
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+  .badge-sec.A { background: var(--sec-a-bg); color: var(--sec-a-text); }
+  .badge-sec.B { background: var(--sec-b-bg); color: var(--sec-b-text); }
+  .badge-marks {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    background: #f1f5f9;
+    padding: 2px 7px;
+    border-radius: 6px;
+  }
+  .q-card-desc {
+    font-size: 0.92rem;
+    color: #334155;
+    margin: 0;
+    line-height: 1.75;
+  }
+  .q-card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tag-btn {
+    font-size: 0.75rem;
+    padding: 3px 9px;
+    border-radius: 12px;
+    background: #f1f5f9;
+    color: #334155;
+    border: 1px solid #e2e8f0;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .tag-btn:hover {
+    background: var(--primary-bg);
+    color: var(--primary);
+    border-color: var(--primary-light);
+  }
+
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 22px 0 14px;
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--text);
+  }
+  .section-divider:first-of-type { margin-top: 6px; }
+  .section-divider span.pill {
+    font-size: 0.78rem;
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+
+  /* Search results banner */
+  .search-results-wrap {
+    display: none;
+    background: var(--surface);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+  .search-results-wrap.active { display: block; }
+
+  /* Modal */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(2px);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    background: var(--surface);
+    border-radius: 14px;
+    max-width: 600px;
+    width: 100%;
+    padding: 24px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    animation: popIn 0.16s ease-out;
+  }
+  @keyframes popIn {
+    from { transform: scale(0.95); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .modal-head h3 { margin: 0; font-size: 1.25rem; color: var(--primary); }
+  .modal-close {
+    background: #f1f5f9;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 1.15rem;
+    cursor: pointer;
+    color: var(--text);
+  }
+  .modal-close:hover { background: #e2e8f0; }
+  .modal-actions {
+    margin-top: 18px;
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.88rem;
+  }
+  .btn-secondary {
+    background: #f1f5f9;
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.88rem;
+  }
+
+  footer {
+    text-align: center;
+    padding: 24px 16px 36px;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+  }
+
+  @media print {
+    header { background: #1e3a8a !important; -webkit-print-color-adjust: exact; }
+    .toolbar, .filter-bar, .modal-backdrop, .lang-switch { display: none !important; }
+    .table-wrap { overflow: visible; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-title">
+      <h1 id="hdrTitle"></h1>
+      <p id="hdrSub"></p>
+    </div>
+    <div class="header-right">
+      <div class="header-stats">
+        <div class="stat-pill"><span class="num">15</span><span class="lbl" id="statYears"></span></div>
+        <div class="stat-pill"><span class="num">187</span><span class="lbl" id="statQs"></span></div>
+        <div class="stat-pill"><span class="num">14</span><span class="lbl" id="statTopics"></span></div>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language Switcher">
+        <button class="lang-btn active" id="btnLangZh" onclick="setLang('zh')">繁體中文</button>
+        <button class="lang-btn" id="btnLangEn" onclick="setLang('en')">English</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="toolbar">
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-view="matrix" id="tabMatrix"></button>
+      <button class="tab-btn" data-view="topic" id="tabTopic"></button>
+      <button class="tab-btn" data-view="year" id="tabYear"></button>
+    </div>
+    <div class="search-box">
+      <input type="text" id="globalSearch" placeholder="">
+      <button class="search-clear" id="clearSearch" title="Clear">✕</button>
+    </div>
+  </div>
+
+  <!-- Global Search Results -->
+  <div class="search-results-wrap" id="searchResultsWrap">
+    <div class="panel-header" style="margin-bottom:14px; padding-bottom:10px;">
+      <div>
+        <h2 id="searchResultsTitle" style="font-size:1.1rem; margin:0;"></h2>
+      </div>
+      <button class="btn-secondary" id="closeSearchBtn"></button>
+    </div>
+    <div class="q-list" id="searchResultsList"></div>
+  </div>
+
+  <!-- VIEW 1: MATRIX -->
+  <section id="view-matrix" class="view-section active">
+    <div class="filter-bar">
+      <div class="filter-group">
+        <span class="filter-label" id="lblCatFilter"></span>
+        <button class="chip active" data-cat="ALL" id="chipCatAll"></button>
+        <button class="chip" data-cat="Foundation" id="chipCatFound"></button>
+        <button class="chip" data-cat="Calculus" id="chipCatCalc"></button>
+        <button class="chip" data-cat="Algebra" id="chipCatAlg"></button>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label" id="lblSecFilter"></span>
+        <button class="chip active" data-sec="ALL" id="chipSecAll"></button>
+        <button class="chip" data-sec="A" id="chipSecA"></button>
+        <button class="chip" data-sec="B" id="chipSecB"></button>
+      </div>
+      <div class="legend">
+        <span class="legend-item"><span class="dot-a"></span><span id="legSecA"></span></span>
+        <span class="legend-item"><span class="dot-b"></span><span id="legSecB"></span></span>
+        <span id="legHint"></span>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="matrix" id="matrixTable">
+        <thead>
+          <tr id="matrixHeadRow"></tr>
+        </thead>
+        <tbody id="matrixBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- VIEW 2: BY TOPIC -->
+  <section id="view-topic" class="view-section">
+    <div class="explorer-grid">
+      <aside class="side-panel" id="topicSidebar"></aside>
+      <main class="main-panel" id="topicDetailPanel"></main>
+    </div>
+  </section>
+
+  <!-- VIEW 3: BY YEAR -->
+  <section id="view-year" class="view-section">
+    <div class="year-bar" id="yearBar"></div>
+    <div class="main-panel" id="yearDetailPanel"></div>
+  </section>
+</div>
+
+<!-- Question Detail Modal -->
+<div class="modal-backdrop" id="qModal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 id="modalTitle"></h3>
+      <button class="modal-close" id="modalCloseBtn">✕</button>
+    </div>
+    <div style="display:flex; gap:8px; margin-bottom:12px;" id="modalBadges"></div>
+    <p id="modalDesc" style="font-size:1rem; color:#1e293b; margin:0 0 16px; line-height:1.8;"></p>
+    <div style="font-size:0.82rem; color:#64748b; margin-bottom:6px; font-weight:600;" id="modalTagLabel"></div>
+    <div class="q-card-tags" id="modalTags"></div>
+    <div class="modal-actions">
+      <button class="btn-secondary" id="modalGoYear"></button>
+      <button class="btn-primary" id="modalOkBtn"></button>
+    </div>
+  </div>
+</div>
+
+<footer id="footerText"></footer>
+
+<script>
+const TOPICS = [{"id": "binomial", "cat_zh": "基礎知識", "cat_en": "Foundation", "zh": "二項式定理", "en": "Binomial Theorem"}, {"id": "mi", "cat_zh": "基礎知識", "cat_en": "Foundation", "zh": "數學歸納法", "en": "Mathematical Induction"}, {"id": "trig", "cat_zh": "基礎知識", "cat_en": "Foundation", "zh": "續三角函數", "en": "More about Trigonometry"}, {"id": "limits", "cat_zh": "微積分", "cat_en": "Calculus", "zh": "極限與基本原理求導", "en": "Limits & First Principles"}, {"id": "diff", "cat_zh": "微積分", "cat_en": "Calculus", "zh": "求導法（隱函數／高階導數）", "en": "Differentiation (Implicit / Higher-order)"}, {"id": "tangent", "cat_zh": "微積分", "cat_en": "Calculus", "zh": "求導法應用：切線與法線", "en": "Applications of Differentiation: Tangents & Normals"}, {"id": "curve", "cat_zh": "微積分", "cat_en": "Calculus", "zh": "求導法應用：曲線描繪", "en": "Applications of Differentiation: Curve Sketching"}, {"id": "rates", "cat_zh": "微積分", "cat_en": "Calculus", "zh": "求導法應用：最優化與相關變率", "en": "Applications of Differentiation: Optimization & Rates"}, {"id": "integ", "cat_zh": "微積分", "cat_en": "Calculus", "zh": "不定積分與定積分技巧", "en": "Integration Techniques & Properties"}, {"id": "area", "cat_zh": "微積分", "cat_en": "Calculus", "zh": "定積分應用：平面面積", "en": "Applications of Integration: Area"}, {"id": "volume", "cat_zh": "微積分", "cat_en": "Calculus", "zh": "定積分應用：旋轉體體積", "en": "Applications of Integration: Volume of Revolution"}, {"id": "matrix", "cat_zh": "代數", "cat_en": "Algebra", "zh": "矩陣與行列式", "en": "Matrices & Determinants"}, {"id": "sle", "cat_zh": "代數", "cat_en": "Algebra", "zh": "線性方程組", "en": "Systems of Linear Equations"}, {"id": "vector", "cat_zh": "代數", "cat_en": "Algebra", "zh": "向量與向量積", "en": "Vectors & Products"}];
+const QUESTIONS = [{"y": 2012, "q": 1, "s": "A", "m": 3, "t": ["limits"], "zh": "設 $f(x) = e^{2x}$，從基本原理求 $f'(0)$。", "en": "Let $f(x) = e^{2x}$. Find $f'(0)$ from first principles."}, {"y": 2012, "q": 2, "s": "A", "m": 5, "t": ["binomial"], "zh": "已知 $(1+ax)^n = 1 + 6x + 16x^2 + \\cdots$，求常數 $a$ 及正整數 $n$。", "en": "Given $(1+ax)^n = 1 + 6x + 16x^2 + \\cdots$, find the constant $a$ and positive integer $n$."}, {"y": 2012, "q": 3, "s": "A", "m": 5, "t": ["mi"], "zh": "用數學歸納法證明 $1\\times 2 + 2\\times 5 + 3\\times 8 + \\cdots + n(3n-1) = n^2(n+1)$。", "en": "Prove by mathematical induction that $1\\times 2 + 2\\times 5 + 3\\times 8 + \\cdots + n(3n-1) = n^2(n+1)$."}, {"y": 2012, "q": 4, "s": "A", "m": 5, "t": ["integ"], "zh": "求 $\\int \\frac{x+1}{x}\\,dx$；以代換法 $u = x^2-1$ 求 $\\int \\frac{x^3}{x^2-1}\\,dx$。", "en": "Find $\\int \\frac{x+1}{x}\\,dx$; using the substitution $u = x^2-1$, find $\\int \\frac{x^3}{x^2-1}\\,dx$."}, {"y": 2012, "q": 5, "s": "A", "m": 6, "t": ["curve"], "zh": "求曲線 $y = \\frac{x^2+x+1}{x+1}$ 的極小點及漸近線。", "en": "Find the minimum point(s) and asymptote(s) of the graph of $y = \\frac{x^2+x+1}{x+1}$."}, {"y": 2012, "q": 6, "s": "A", "m": 6, "t": ["rates"], "zh": "倒置平截頭體水杯注水問題：證明水體積 $V = \\frac{\\pi}{300}(h^3+90h^2+2700h)$ 並求水深 $h=5$ 時的變率 $\\frac{dh}{dt}$。", "en": "Inverted frustum glass filled with water: prove $V = \\frac{\\pi}{300}(h^3+90h^2+2700h)$ and find $\\frac{dh}{dt}$ when $h=5$."}, {"y": 2012, "q": 7, "s": "A", "m": 5, "t": ["vector"], "zh": "平行六面體 $OADBECFG$：求平行四邊形 $OADB$ 面積及點 $C$ 至平面 $OADB$ 的距離。", "en": "Parallelepiped $OADBECFG$: find the area of parallelogram $OADB$ and the distance from point $C$ to plane $OADB$."}, {"y": 2012, "q": 8, "s": "A", "m": 5, "t": ["sle"], "zh": "解二條／三條三元線性方程組（含實常數 $\\lambda$）。", "en": "Solve a 2-equation and a 3-equation system of linear equations involving a real parameter $\\lambda$."}, {"y": 2012, "q": 9, "s": "A", "m": 4, "t": ["integ", "volume"], "zh": "用分部積分法求 $\\int x\\sin x\\,dx$；求 $y = \\sqrt{x\\sin x}$ ($0\\le x\\le\\pi$) 繞 $x$ 軸旋轉的體積。", "en": "Find $\\int x\\sin x\\,dx$ by integration by parts; find the volume of revolution of $y = \\sqrt{x\\sin x}$ ($0\\le x\\le\\pi$) about the $x$-axis."}, {"y": 2012, "q": 10, "s": "A", "m": 6, "t": ["trig"], "zh": "等腰三角形 $OAB$（$\\angle AOY=\\theta$，$\\angle BOY=3\\theta$）：證明 $y = \\frac{1}{4}\\sec^2\\theta$ 並求 $y$ 的取值範圍。", "en": "Isosceles triangle $OAB$ ($\\angle AOY=\\theta$, $\\angle BOY=3\\theta$): show $y = \\frac{1}{4}\\sec^2\\theta$ and find the range of values of $y$."}, {"y": 2012, "q": 11, "s": "B", "m": 13, "t": ["matrix"], "zh": "解特徵方程行列式，求矩陣 $P$ 使 $P^{-1}\\begin{pmatrix}1&4\\\\2&3\\end{pmatrix}P$ 對角化，進而求 $\\begin{pmatrix}1&4\\\\2&3\\end{pmatrix}^{12}$。", "en": "Solve a characteristic determinant equation, find $P$ to diagonalise $P^{-1}\\begin{pmatrix}1&4\\\\2&3\\end{pmatrix}P$, and evaluate $\\begin{pmatrix}1&4\\\\2&3\\end{pmatrix}^{12}$."}, {"y": 2012, "q": 12, "s": "B", "m": 12, "t": ["vector"], "zh": "銳角三角形 $\\triangle ABC$ 的重心 $G$、外心 $O$ 與垂心 $F$（歐拉線）：以向量證明 $\\vec{AF}=\\mathbf{b}+\\mathbf{c}$ 及 $F$ 為垂心。", "en": "Acute $\\triangle ABC$ with centroid $G$, circumcentre $O$ and orthocentre $F$ (Euler line): prove $\\vec{AF}=\\mathbf{b}+\\mathbf{c}$ and $F$ is the orthocentre."}, {"y": 2012, "q": 13, "s": "B", "m": 13, "t": ["trig", "integ"], "zh": "三角恆等式化簡，配方法及三角代換計算定積分 $\\int_{-1}^{1}\\frac{\\sin\\frac{2\\pi}{5}}{x^2+2x\\cos\\frac{2\\pi}{5}+1}\\,dx$ 及 $\\frac{7\\pi}{5}$ 變體。", "en": "Trigonometric identities, completing the square and substitution to evaluate $\\int_{-1}^{1}\\frac{\\sin\\frac{2\\pi}{5}}{x^2+2x\\cos\\frac{2\\pi}{5}+1}\\,dx$ and its $\\frac{7\\pi}{5}$ variant."}, {"y": 2012, "q": 14, "s": "B", "m": 12, "t": ["tangent", "area"], "zh": "曲線 $\\Gamma: y=kx^p$ 切線過 $(-a,0)$ 證 $p=\\frac{1}{2}$；與圓 $C$ 相切求 $k=\\frac{2\\sqrt{3}}{3}$ 及所圍陰影面積。", "en": "Tangent to $\\Gamma: y=kx^p$ cuts $x$-axis at $(-a,0)$ to show $p=\\frac{1}{2}$; circle $C$ touches $\\Gamma$, find $k=\\frac{2\\sqrt{3}}{3}$ and the shaded area."}, {"y": 2013, "q": 1, "s": "A", "m": 4, "t": ["limits"], "zh": "從基本原理求 $\\frac{d}{dx}(\\sin 2x)$。", "en": "Find $\\frac{d}{dx}(\\sin 2x)$ from first principles."}, {"y": 2013, "q": 2, "s": "A", "m": 4, "t": ["binomial"], "zh": "$(1+ax)^n$ 展開式中 $x$ 及 $x^2$ 係數分別為 $20$ 及 $180$，求 $a$ 及 $n$。", "en": "The coefficients of $x$ and $x^2$ in $(1+ax)^n$ are $20$ and $180$ respectively. Find $a$ and $n$."}, {"y": 2013, "q": 3, "s": "A", "m": 5, "t": ["mi"], "zh": "用數學歸納法證明 $1 + \\frac{1}{1\\times 4} + \\frac{1}{4\\times 7} + \\cdots + \\frac{1}{(3n-2)(3n+1)} = \\frac{4n+1}{3n+1}$。", "en": "Prove by mathematical induction that $1 + \\frac{1}{1\\times 4} + \\frac{1}{4\\times 7} + \\cdots + \\frac{1}{(3n-2)(3n+1)} = \\frac{4n+1}{3n+1}$."}, {"y": 2013, "q": 4, "s": "A", "m": 5, "t": ["integ", "tangent"], "zh": "已知 $\\frac{dy}{dx} = e^x - 1$ 且曲線過 $(1,e)$，求曲線方程及 $y$ 軸交點處的切線方程。", "en": "Given $\\frac{dy}{dx} = e^x - 1$ passing through $(1,e)$, find the equation of the curve and the tangent at its $y$-intercept."}, {"y": 2013, "q": 5, "s": "A", "m": 6, "t": ["curve"], "zh": "根據 $f'(x)$、$f''(x)$ 正負表，求 $f(x)=\\frac{3-3x^2}{3+x^2}$ 的極值點、拐點、漸近線並描繪圖像。", "en": "Using the sign table of $f'(x)$ and $f''(x)$ for $f(x)=\\frac{3-3x^2}{3+x^2}$, find extrema, points of inflexion, asymptotes and sketch the graph."}, {"y": 2013, "q": 6, "s": "A", "m": 6, "t": ["area", "volume"], "zh": "拋物線 $y=-\\frac{x^2}{2}+2x+4$ 與直線 $y=4$、$x=5$ 圍成陰影區域：求面積及繞 $y=4$ 旋轉的體積。", "en": "Shaded region bounded by $y=-\\frac{x^2}{2}+2x+4$, $y=4$ and $x=5$: find its area and volume of revolution about $y=4$."}, {"y": 2013, "q": 7, "s": "A", "m": 5, "t": ["trig"], "zh": "證明 $\\tan x = \\frac{\\sin 2x}{1+\\cos 2x}$，並推廣證明含 $8y$、$4y$、$2y$ 的恆等式。", "en": "Prove $\\tan x = \\frac{\\sin 2x}{1+\\cos 2x}$ and hence prove a nested identity involving $8y$, $4y$ and $2y$."}, {"y": 2013, "q": 8, "s": "A", "m": 5, "t": ["matrix"], "zh": "求 $3\\times 3$ 矩陣 $M$ 的逆矩陣 $M^{-1}$，並由矩陣方程求常數 $k$。", "en": "Find the inverse $M^{-1}$ of a $3\\times 3$ matrix $M$, and find the constant $k$ from a matrix equation."}, {"y": 2013, "q": 9, "s": "A", "m": 5, "t": ["sle"], "zh": "三元線性方程組 $(E)$ 有無限多解，求實數 $a$、$b$ 並求解。", "en": "A 3-variable system of linear equations $(E)$ has infinitely many solutions. Find real numbers $a, b$ and solve $(E)$."}, {"y": 2013, "q": 10, "s": "A", "m": 5, "t": ["vector"], "zh": "平面向量分點公式表 $\\vec{ON}$；若 $A,N,P,M$ 共圓，求 $k$。", "en": "Express $\\vec{ON}$ using the section formula in 2D vectors; find $k$ if $A,N,P,M$ are concyclic."}, {"y": 2013, "q": 11, "s": "B", "m": 12, "t": ["integ"], "zh": "證明 $\\int \\sec\\theta\\,d\\theta$ 及 $\\int \\frac{du}{\\sqrt{u^2-1}}$，進而以代換法（含 $t=\\tan\\phi$）計算兩條定積分。", "en": "Prove $\\int \\sec\\theta\\,d\\theta$ and $\\int \\frac{du}{\\sqrt{u^2-1}}$; evaluate two definite integrals using substitutions including $t=\\tan\\phi$."}, {"y": 2013, "q": 12, "s": "B", "m": 13, "t": ["rates"], "zh": "渡河最優化（最短時間 $T$，證 $QB=\\frac{25\\sqrt{6}}{2}\\text{ m}$）與相關變率問題（求角度 $\\alpha$ 的變率）。", "en": "River-crossing optimization (minimum time $T$, show $QB=\\frac{25\\sqrt{6}}{2}\\text{ m}$) and related rates (rate of change of angle $\\alpha$)."}, {"y": 2013, "q": 13, "s": "B", "m": 13, "t": ["matrix"], "zh": "矩陣的跡 $\\operatorname{tr}(M)$ 性質證明、特徵方程 $\\lambda^2 - \\operatorname{tr}(C)\\lambda + |C| = 0$ 及求 $A$ 的特徵值。", "en": "Prove properties of matrix trace $\\operatorname{tr}(M)$, characteristic equation $\\lambda^2 - \\operatorname{tr}(C)\\lambda + |C| = 0$, and find eigenvalues of $A$."}, {"y": 2013, "q": 14, "s": "B", "m": 12, "t": ["vector"], "zh": "直角四面體 $OABC$ 與球面軌跡 $|\\mathbf{p}-\\mathbf{d}|=|\\mathbf{d}|$ 向量證明，利用向量積判斷圓半徑聲稱。", "en": "Right-angled tetrahedron $OABC$: prove spherical locus $|\\mathbf{p}-\\mathbf{d}|=|\\mathbf{d}|$ and use cross product to evaluate a claim on circle radius."}, {"y": 2014, "q": 1, "s": "A", "m": 4, "t": ["binomial"], "zh": "$(1-4x)^2(1+x)^n$ 展開式中 $x$ 係數為 $1$，求 $n$ 及 $x^2$ 係數。", "en": "The coefficient of $x$ in $(1-4x)^2(1+x)^n$ is $1$. Find $n$ and the coefficient of $x^2$."}, {"y": 2014, "q": 2, "s": "A", "m": 5, "t": ["limits", "curve"], "zh": "從基本原理求 $y = x^3-3x$ 的導數 $\\frac{dy}{dx}$，並求曲線遞減的 $x$ 範圍。", "en": "Find $\\frac{dy}{dx}$ of $y = x^3-3x$ from first principles and find the range of $x$ where the curve is decreasing."}, {"y": 2014, "q": 3, "s": "A", "m": 5, "t": ["diff", "tangent"], "zh": "隱函數求導：求曲線 $x\\ln y + y = 2$ 在 $y$ 軸交點處的切線方程。", "en": "Implicit differentiation: find the equation of tangent to $x\\ln y + y = 2$ where it cuts the $y$-axis."}, {"y": 2014, "q": 4, "s": "A", "m": 3, "t": ["diff"], "zh": "設 $x = 2y + \\sin y$，以 $y$ 表示二階導數 $\\frac{d^2y}{dx^2}$。", "en": "Let $x = 2y + \\sin y$. Find $\\frac{d^2y}{dx^2}$ in terms of $y$."}, {"y": 2014, "q": 5, "s": "A", "m": 6, "t": ["integ"], "zh": "求 $\\int \\frac{dx}{\\sqrt{9-x}}$ 及用三角代換法求 $\\int \\frac{dx}{\\sqrt{9-x^2}}$。", "en": "Find $\\int \\frac{dx}{\\sqrt{9-x}}$ and use trigonometric substitution to find $\\int \\frac{dx}{\\sqrt{9-x^2}}$."}, {"y": 2014, "q": 6, "s": "A", "m": 6, "t": ["integ", "area"], "zh": "求 $\\int xe^{-x}\\,dx$，進而求曲線 $y = xe^{-x}$ 與直線 $y = \\frac{x}{e}$ 所圍面積。", "en": "Find $\\int xe^{-x}\\,dx$ and hence find the area bounded by $y = xe^{-x}$ and $y = \\frac{x}{e}$."}, {"y": 2014, "q": 7, "s": "A", "m": 7, "t": ["mi", "matrix"], "zh": "用數學歸納法證明 $3\\times 3$ 矩陣滿足 $A^{n+1}=2^n A$，並解釋為何不可乘以 $A^{-1}$（奇異矩陣）。", "en": "Prove $A^{n+1}=2^n A$ for a $3\\times 3$ matrix by induction, and explain why multiplying by $A^{-1}$ fails (singular matrix)."}, {"y": 2014, "q": 8, "s": "A", "m": 8, "t": ["vector"], "zh": "求 $\\vec{OP}\\times\\vec{OQ}$、四面體 $OPQR$ 體積，及直線 $OR$ 與平面 $OPQ$ 的銳夾角。", "en": "Find $\\vec{OP}\\times\\vec{OQ}$, volume of tetrahedron $OPQR$, and the acute angle between line $OR$ and plane $OPQ$."}, {"y": 2014, "q": 9, "s": "A", "m": 6, "t": ["sle"], "zh": "解二條三元線性方程組，並應用於購買波子整數解組合的聲稱判斷。", "en": "Solve a 2-equation linear system in $x,y,z$ and apply it to test a claim about integer combinations of marbles."}, {"y": 2014, "q": 10, "s": "B", "m": 12, "t": ["rates"], "zh": "書櫃與梯子問題：最優化證明最短梯長為 $120\\sqrt{5}\\text{ cm}$，及梯子下滑的相關變率比較。", "en": "Bookcase and ladder problem: prove shortest ladder length is $120\\sqrt{5}\\text{ cm}$ and compare horizontal sliding rates."}, {"y": 2014, "q": 11, "s": "B", "m": 13, "t": ["vector"], "zh": "三角形內分點比例向量運算，判斷重心聲稱及垂直關係聲稱。", "en": "Triangle vector ratios: express $\\vec{OE}$, evaluate claims on whether $E$ is the centroid and on perpendicularity."}, {"y": 2014, "q": 12, "s": "B", "m": 11, "t": ["matrix"], "zh": "$2\\times 2$ 矩陣對角化求 $M^n$，並應用於求解線性遞歸數列 $x_n = x_{n-1} + 2x_{n-2}$ 通項。", "en": "Diagonalise a $2\\times 2$ matrix to find $M^n$, and apply it to express the recurrence $x_n = x_{n-1} + 2x_{n-2}$ in terms of $n$."}, {"y": 2014, "q": 13, "s": "B", "m": 14, "t": ["trig", "integ", "volume"], "zh": "三角恆等式、定積分 $\\int_0^{n\\pi}\\cos^2 x\\sin^4 x\\,dx = \\frac{n\\pi}{16}$、對稱性質 $\\int_0^k xf(x)\\,dx$，及繞 $y$ 軸旋轉體體積。", "en": "Trig identity, prove $\\int_0^{n\\pi}\\cos^2 x\\sin^4 x\\,dx = \\frac{n\\pi}{16}$, symmetry property $\\int_0^k xf(x)\\,dx$, and volume about $y$-axis."}, {"y": 2015, "q": 1, "s": "A", "m": 4, "t": ["limits"], "zh": "從基本原理求 $\\frac{d}{dx}(x^5+4)$。", "en": "Find $\\frac{d}{dx}(x^5+4)$ from first principles."}, {"y": 2015, "q": 2, "s": "A", "m": 5, "t": ["diff"], "zh": "設 $y = x\\sin x + \\cos x$，求 $\\frac{dy}{dx}$、$\\frac{d^2y}{dx^2}$ 並求常數 $k$ 使 $x\\frac{d^2y}{dx^2}+k\\frac{dy}{dx}+xy=0$。", "en": "Let $y = x\\sin x + \\cos x$. Find $\\frac{dy}{dx}$, $\\frac{d^2y}{dx^2}$ and constant $k$ such that $x\\frac{d^2y}{dx^2}+k\\frac{dy}{dx}+xy=0$."}, {"y": 2015, "q": 3, "s": "A", "m": 7, "t": ["integ"], "zh": "求 $\\int \\frac{1}{e^{2u}}\\,du$，並用代換法計算定積分 $\\int_1^9 \\frac{1}{\\sqrt{x}\\,e^{2\\sqrt{x}}}\\,dx$。", "en": "Find $\\int \\frac{1}{e^{2u}}\\,du$ and use substitution to evaluate $\\int_1^9 \\frac{1}{\\sqrt{x}\\,e^{2\\sqrt{x}}}\\,dx$."}, {"y": 2015, "q": 4, "s": "A", "m": 7, "t": ["integ"], "zh": "用分部積分法求 $\\int x^2\\ln x\\,dx$；由切線斜率 $9x^2\\ln x$ 及過點 $(1,4)$ 求曲線方程。", "en": "Find $\\int x^2\\ln x\\,dx$ by parts; find the equation of a curve with slope $9x^2\\ln x$ passing through $(1,4)$."}, {"y": 2015, "q": 5, "s": "A", "m": 6, "t": ["sle"], "zh": "解二條／三條三元線性方程組（討論實常數 $k$ 的不同情況）。", "en": "Solve a 2-equation and a 3-equation linear system in $x,y,z$ with real constant $k$."}, {"y": 2015, "q": 6, "s": "A", "m": 6, "t": ["matrix"], "zh": "證明 $3\\times 3$ 反對稱矩陣 ($M^T=-M$) 滿足 $|M|=0$，進而證明 $|A+I|=0$ 及判斷 $A^3+I$ 是否奇異。", "en": "Prove $|M|=0$ for a $3\\times 3$ skew-symmetric matrix ($M^T=-M$), prove $|A+I|=0$ and determine if $A^3+I$ is singular."}, {"y": 2015, "q": 7, "s": "A", "m": 7, "t": ["trig"], "zh": "證明 $\\sin^2 x\\cos^2 x = \\frac{1-\\cos 4x}{8}$，化簡 $f(x)=\\sin^4 x+\\cos^4 x$ 並解方程 $8f(x)=7$。", "en": "Prove $\\sin^2 x\\cos^2 x = \\frac{1-\\cos 4x}{8}$, express $f(x)=\\sin^4 x+\\cos^4 x$ in $A\\cos Bx+C$ form and solve $8f(x)=7$."}, {"y": 2015, "q": 8, "s": "A", "m": 8, "t": ["mi", "trig"], "zh": "用數學歸納法證明 $\\sin\\frac{x}{2}\\sum_{k=1}^n \\cos kx = \\sin\\frac{nx}{2}\\cos\\frac{(n+1)x}{2}$，並計算 $\\sum_{k=1}^{567}\\cos\\frac{k\\pi}{7}$。", "en": "Prove $\\sin\\frac{x}{2}\\sum_{k=1}^n \\cos kx = \\sin\\frac{nx}{2}\\cos\\frac{(n+1)x}{2}$ by induction and evaluate $\\sum_{k=1}^{567}\\cos\\frac{k\\pi}{7}$."}, {"y": 2015, "q": 9, "s": "B", "m": 13, "t": ["curve", "area"], "zh": "有理函數 $f(x)=\\frac{x^2+12}{x-2}$：求極大極小值、漸近線，及與直線 $y=14$ 所圍面積。", "en": "Rational function $f(x)=\\frac{x^2+12}{x-2}$: find extrema, asymptotes, and area bounded by the curve and $y=14$."}, {"y": 2015, "q": 10, "s": "B", "m": 12, "t": ["vector"], "zh": "向量分點比例求 $t$ 及 $CQ:OQ$；三維坐標求 $\\triangle OAB$ 面積及四面體 $ABCD$ 體積。", "en": "Vector section ratios to find $t$ and $CQ:OQ$; 3D vectors to find area of $\\triangle OAB$ and volume of tetrahedron $ABCD$."}, {"y": 2015, "q": 11, "s": "B", "m": 12, "t": ["matrix"], "zh": "投影矩陣分解（$A^2=A, B^2=B, AB=0$）證明 $M^n=(\\lambda+1)^n A+(\\mu-1)^n B$，進而求 $\\begin{pmatrix}4&2\\\\0&6\\end{pmatrix}^{315}$。", "en": "Spectral decomposition ($A^2=A, B^2=B, AB=0$) to prove $M^n=(\\lambda+1)^n A+(\\mu-1)^n B$, and evaluate $\\begin{pmatrix}4&2\\\\0&6\\end{pmatrix}^{315}$."}, {"y": 2015, "q": 12, "s": "B", "m": 13, "t": ["volume", "rates"], "zh": "分段曲線繞 $y$ 軸旋轉證明水杯容量為 $\\pi(2h^2-8h+25)$；注水相關變率求水深變化率。", "en": "Piecewise curve revolved about $y$-axis: prove cup capacity is $\\pi(2h^2-8h+25)$ and find rate of change of water depth."}, {"y": 2016, "q": 1, "s": "A", "m": 5, "t": ["binomial"], "zh": "展開 $(5+x)^4$，求 $(5+x)^4\\left(1-\\frac{2}{x}\\right)^3$ 的常數項。", "en": "Expand $(5+x)^4$ and hence find the constant term in $(5+x)^4\\left(1-\\frac{2}{x}\\right)^3$."}, {"y": 2016, "q": 2, "s": "A", "m": 5, "t": ["limits"], "zh": "證明有理化恆等式，從基本原理求 $\\frac{d}{dx}\\sqrt{\\frac{3}{x}}$。", "en": "Prove a rationalisation identity and hence find $\\frac{d}{dx}\\sqrt{\\frac{3}{x}}$ from first principles."}, {"y": 2016, "q": 3, "s": "A", "m": 5, "t": ["rates"], "zh": "點 $P$ 在曲線 $y = 2e^x$ 上移動，已知 $OQ$ 變率，求 $\\triangle OPQ$ 面積在 $u=4$ 時的變率。", "en": "Point $P$ moves along $y = 2e^x$; given the rate of increase of $OQ$, find the rate of change of area of $\\triangle OPQ$ at $u=4$."}, {"y": 2016, "q": 4, "s": "A", "m": 7, "t": ["curve", "tangent"], "zh": "求 $f(x) = \\frac{2x^2+x+1}{x-1}$ 的漸近線，及在 $(2,11)$ 處法線的斜率。", "en": "Find the asymptotes of $f(x) = \\frac{2x^2+x+1}{x-1}$ and the slope of the normal at $(2,11)$."}, {"y": 2016, "q": 5, "s": "A", "m": 6, "t": ["mi"], "zh": "用數學歸納法證明 $\\sum_{k=1}^n (-1)^k k^2 = \\frac{(-1)^n n(n+1)}{2}$，並計算 $\\sum_{k=3}^{333} (-1)^{k+1}k^2$。", "en": "Prove $\\sum_{k=1}^n (-1)^k k^2 = \\frac{(-1)^n n(n+1)}{2}$ by induction and evaluate $\\sum_{k=3}^{333} (-1)^{k+1}k^2$."}, {"y": 2016, "q": 6, "s": "A", "m": 6, "t": ["trig"], "zh": "多項式因式定理結合 $\\cos 3\\theta$ 公式，證明 $\\cos\\frac{3\\pi}{5} = \\frac{1-\\sqrt{5}}{4}$。", "en": "Combine factor theorem with the $\\cos 3\\theta$ identity to prove $\\cos\\frac{3\\pi}{5} = \\frac{1-\\sqrt{5}}{4}$."}, {"y": 2016, "q": 7, "s": "A", "m": 8, "t": ["integ", "volume"], "zh": "代換法求 $\\int(1+\\sqrt{t+1})^2\\,dt$；求曲線 $y = 4x^2-4x$ 與 $y=48$ 繞 $y$ 軸旋轉的體積。", "en": "Find $\\int(1+\\sqrt{t+1})^2\\,dt$ by substitution; find volume of revolution of $y = 4x^2-4x$ and $y=48$ about the $y$-axis."}, {"y": 2016, "q": 8, "s": "A", "m": 8, "t": ["matrix"], "zh": "求 $2\\times 2$ 下三角矩陣的冪次 $A^n$、$(A^{-1})^n$ 及 $\\begin{pmatrix}1&0\\\\1&2\\end{pmatrix}^n$。", "en": "Evaluate powers $A^n$, $(A^{-1})^n$ of a $2\\times 2$ lower triangular matrix and $\\begin{pmatrix}1&0\\\\1&2\\end{pmatrix}^n$."}, {"y": 2016, "q": 9, "s": "B", "m": 13, "t": ["curve", "tangent", "area"], "zh": "三次多項式 $f(x)=x^3+ax^2+bx+5$：極值、拐點，及曲線與極大點切線 $L$ 所圍面積。", "en": "Cubic $f(x)=x^3+ax^2+bx+5$: find extrema, points of inflexion, and area bounded by the curve and tangent $L$ at the turning point."}, {"y": 2016, "q": 10, "s": "B", "m": 12, "t": ["integ"], "zh": "證明 $\\int_0^a f(x)\\,dx = \\int_0^a f(a-x)\\,dx$，求 $\\int_0^{\\frac{\\pi}{4}}\\ln(1+\\tan x)\\,dx = \\frac{\\pi\\ln 2}{8}$ 及分部積分求相關定積分。", "en": "Prove $\\int_0^a f(x)\\,dx = \\int_0^a f(a-x)\\,dx$, prove $\\int_0^{\\frac{\\pi}{4}}\\ln(1+\\tan x)\\,dx = \\frac{\\pi\\ln 2}{8}$, and integrate by parts."}, {"y": 2016, "q": 11, "s": "B", "m": 12, "t": ["sle"], "zh": "三元線性方程組 $(E)$ 唯一解與相容性討論；判斷是否存在實解滿足 $x^2+y^2-6z^2 > 14$。", "en": "Discuss unique solution and consistency of system $(E)$; determine if a real solution satisfies $x^2+y^2-6z^2 > 14$."}, {"y": 2016, "q": 12, "s": "B", "m": 13, "t": ["vector"], "zh": "三維空間點與平面 $\\Pi$：單位法向量、線面夾角、投影點 $E$ 與向量和點 $F$ 的幾何關係。", "en": "3D plane $\\Pi$: find unit normal vector, angle between line $CD$ and $\\Pi$, projection $E$, and geometric relationship of $D,E,F$."}, {"y": 2017, "q": 1, "s": "A", "m": 5, "t": ["limits"], "zh": "從基本原理求 $\\frac{d}{d\\theta}(\\sec 6\\theta)$。", "en": "Find $\\frac{d}{d\\theta}(\\sec 6\\theta)$ from first principles."}, {"y": 2017, "q": 2, "s": "A", "m": 5, "t": ["binomial"], "zh": "比較 $(1+ax)^8$ 與 $(b+x)^9$ 展開式係數比例 $\\lambda_2:\\mu_7=7:4$ 及 $\\lambda_1+\\mu_8+6=0$，求 $a$。", "en": "Compare coefficients of $(1+ax)^8$ and $(b+x)^9$ given $\\lambda_2:\\mu_7=7:4$ and $\\lambda_1+\\mu_8+6=0$; find $a$."}, {"y": 2017, "q": 3, "s": "A", "m": 5, "t": ["vector"], "zh": "分點向量公式表 $\\vec{OP}$，利用點積 $\\mathbf{a}\\cdot\\mathbf{b}$ 求長度 $OP$。", "en": "Express $\\vec{OP}$ by section formula and use dot product $\\mathbf{a}\\cdot\\mathbf{b}$ to find $OP$."}, {"y": 2017, "q": 4, "s": "A", "m": 6, "t": ["integ", "area"], "zh": "用分部積分法求 $\\int x^2e^{-x}\\,dx$，進而求 $y = x^2e^{-x}$ 在 $[0, 6]$ 所圍面積。", "en": "Find $\\int x^2e^{-x}\\,dx$ by parts, and find the area bounded by $y = x^2e^{-x}$, the $x$-axis and $x=6$."}, {"y": 2017, "q": 5, "s": "A", "m": 6, "t": ["sle"], "zh": "三元線性方程組 $(E)$ 含參數 $h, k$：唯一解範圍、以 $h, k$ 表 $z$，及無限多解時求解。", "en": "System $(E)$ with parameters $h,k$: range of $h$ for unique solution, express $z$, and solve when infinitely many solutions exist."}, {"y": 2017, "q": 6, "s": "A", "m": 7, "t": ["rates"], "zh": "倒置圓錐容器注水：證明濕潤曲面面積 $A = \\frac{15}{16}\\pi h^2$，並求體積為 $96\\pi\\text{ cm}^3$ 時的 $\\frac{dA}{dt}$。", "en": "Inverted conical container: prove wet curved surface area $A = \\frac{15}{16}\\pi h^2$ and find $\\frac{dA}{dt}$ when volume is $96\\pi\\text{ cm}^3$."}, {"y": 2017, "q": 7, "s": "A", "m": 8, "t": ["trig"], "zh": "證明 $\\sin 3x = 3\\sin x - 4\\sin^3 x$，化簡並解三角方程 $\\frac{\\cos 3x+\\sin 3x}{\\cos x-\\sin x} = 2$。", "en": "Prove $\\sin 3x = 3\\sin x - 4\\sin^3 x$, simplify and solve $\\frac{\\cos 3x+\\sin 3x}{\\cos x-\\sin x} = 2$."}, {"y": 2017, "q": 8, "s": "A", "m": 8, "t": ["integ", "tangent", "curve"], "zh": "已知 $f'(x) = \\frac{1}{x}\\ln x^2$ 且過 $(e^3, 7)$：求切線方程、曲線方程及拐點。", "en": "Given $f'(x) = \\frac{1}{x}\\ln x^2$ passing through $(e^3, 7)$: find tangent equation, curve equation, and point(s) of inflexion."}, {"y": 2017, "q": 9, "s": "B", "m": 13, "t": ["curve", "volume"], "zh": "$f(x)=\\frac{x^2-5x}{x+4}$：漸近線、導數、極值點，及與 $x$ 軸所圍區域繞 $x$ 軸旋轉的體積。", "en": "$f(x)=\\frac{x^2-5x}{x+4}$: find asymptotes, $f'(x)$, extrema, and volume of revolution about the $x$-axis."}, {"y": 2017, "q": 10, "s": "B", "m": 12, "t": ["vector"], "zh": "空間三角形比例點、向量點積判斷四點共圓，及求外心 $Q$ 所構成四面體 $ABPQ$ 體積。", "en": "3D triangle ratio points, dot product to test if $B,D,C,F$ are concyclic, and volume of tetrahedron $ABPQ$ with circumcentre $Q$."}, {"y": 2017, "q": 11, "s": "B", "m": 13, "t": ["integ"], "zh": "配方法積分 $\\int_0^1 \\frac{dx}{x^2+2x+3}$、萬能代換 $t=\\tan\\theta$ 求定積分，及利用對稱性求 $\\int_0^{\\frac{\\pi}{4}}\\frac{8\\sin 2\\theta+9}{\\sin 2\\theta+\\cos 2\\theta+2}\\,d\\theta$。", "en": "Evaluate $\\int_0^1 \\frac{dx}{x^2+2x+3}$, apply $t=\\tan\\theta$ substitution, and use symmetry to evaluate $\\int_0^{\\frac{\\pi}{4}}\\frac{8\\sin 2\\theta+9}{\\sin 2\\theta+\\cos 2\\theta+2}\\,d\\theta$."}, {"y": 2017, "q": 12, "s": "B", "m": 12, "t": ["mi", "matrix"], "zh": "歸納法證明 Jordan 塊矩陣 $A^n$；相似變換 $P^{-1}BP=A$ 求 $B^n$，判斷 $|A^m-B^m|=4m^2$ 是否有解。", "en": "Prove $A^n$ for a Jordan block by induction; use $P^{-1}BP=A$ to find $B^n$ and test if $|A^m-B^m|=4m^2$ has an integer solution."}, {"y": 2018, "q": 1, "s": "A", "m": 4, "t": ["limits"], "zh": "設 $f(x) = (x^2-1)e^x$，表 $f(1+h)$ 並從基本原理求 $f'(1)$。", "en": "Let $f(x) = (x^2-1)e^x$. Express $f(1+h)$ in terms of $h$ and find $f'(1)$ from first principles."}, {"y": 2018, "q": 2, "s": "A", "m": 5, "t": ["binomial"], "zh": "展開 $(x+3)^5$，求 $(x+3)^5\\left(x-\\frac{4}{x}\\right)^2$ 中 $x^3$ 的係數。", "en": "Expand $(x+3)^5$ and hence find the coefficient of $x^3$ in $(x+3)^5\\left(x-\\frac{4}{x}\\right)^2$."}, {"y": 2018, "q": 3, "s": "A", "m": 5, "t": ["trig"], "zh": "若 $\\cot A = 3\\cot B$ 證 $\\sin(A+B) = 2\\sin(B-A)$，並解三角方程 $\\cot\\left(x+\\frac{4\\pi}{9}\\right)=3\\cot\\left(x+\\frac{5\\pi}{18}\\right)$。", "en": "If $\\cot A = 3\\cot B$, prove $\\sin(A+B) = 2\\sin(B-A)$ and solve $\\cot\\left(x+\\frac{4\\pi}{9}\\right)=3\\cot\\left(x+\\frac{5\\pi}{18}\\right)$."}, {"y": 2018, "q": 4, "s": "A", "m": 6, "t": ["integ", "area"], "zh": "分部積分法求 $\\int u(5^u)\\,du$，進而求 $y = x(5^{2x})$ 在 $[0,1]$ 所圍面積。", "en": "Find $\\int u(5^u)\\,du$ by parts, and find the area bounded by $y = x(5^{2x})$, $x=1$ and the $x$-axis."}, {"y": 2018, "q": 5, "s": "A", "m": 7, "t": ["integ"], "zh": "代換法求 $\\int x^3\\sqrt{1+x^2}\\,dx$；由切線斜率 $15x^3\\sqrt{1+x^2}$ 及 $y$ 截距為 $2$ 求曲線方程。", "en": "Find $\\int x^3\\sqrt{1+x^2}\\,dx$ by substitution; find the curve with slope $15x^3\\sqrt{1+x^2}$ and $y$-intercept $2$."}, {"y": 2018, "q": 6, "s": "A", "m": 7, "t": ["mi"], "zh": "用數學歸納法證明 $\\sum_{k=1}^n k(k+4) = \\frac{n(n+1)(2n+13)}{6}$，並計算 $\\sum_{k=33}^{55}\\left(\\frac{k}{112}\\right)\\left(\\frac{k+4}{223}\\right)$。", "en": "Prove $\\sum_{k=1}^n k(k+4) = \\frac{n(n+1)(2n+13)}{6}$ by induction and evaluate $\\sum_{k=33}^{55}\\left(\\frac{k}{112}\\right)\\left(\\frac{k+4}{223}\\right)$."}, {"y": 2018, "q": 7, "s": "A", "m": 8, "t": ["matrix"], "zh": "可交換矩陣 $MX = XM$：以 $a$ 表 $b, c$，證明 $X$ 非奇異並求 $(X^T)^{-1}$。", "en": "Commuting matrices $MX = XM$: express $b, c$ in terms of $a$, prove $X$ is non-singular and find $(X^T)^{-1}$."}, {"y": 2018, "q": 8, "s": "A", "m": 8, "t": ["curve"], "zh": "$f(x) = \\frac{A}{x^2-4x+7}$ 極值為 $4$：求 $f'(x)$、判斷漸近線數目聲稱，並求拐點。", "en": "$f(x) = \\frac{A}{x^2-4x+7}$ has extreme value $4$: find $f'(x)$, test a claim on the number of asymptotes, and find points of inflexion."}, {"y": 2018, "q": 9, "s": "B", "m": 12, "t": ["tangent", "rates"], "zh": "曲線 $y = \\ln\\sqrt{x}$ 法線交 $x$ 軸於 $Q$：求 $\\triangle PQR$ 最大面積，及判斷面積變率聲稱。", "en": "Normal to $y = \\ln\\sqrt{x}$ meets $x$-axis at $Q$: find greatest area of $\\triangle PQR$ and evaluate a claim on its rate of increase."}, {"y": 2018, "q": 10, "s": "B", "m": 13, "t": ["integ", "volume"], "zh": "降冪公式求 $\\int\\sin^4 x\\,dx$、對稱性質求 $\\int_0^\\pi x\\sin^4 x\\,dx$，進而求 $y = \\sqrt{x}\\sin^2 x$ ($\\pi\\le x\\le 2\\pi$) 繞 $x$ 軸體積。", "en": "Reduction formula for $\\int\\sin^4 x\\,dx$, symmetry for $\\int_0^\\pi x\\sin^4 x\\,dx$, and volume of revolution of $y = \\sqrt{x}\\sin^2 x$ about $x$-axis."}, {"y": 2018, "q": 11, "s": "B", "m": 12, "t": ["sle"], "zh": "三元線性方程組 $(E)$ 唯一解與相容性；超定四條方程系統 $(F)$ 相容求 $s, t$。", "en": "Unique solution and consistency of 3-variable system $(E)$; find $s, t$ when an overdetermined 4-equation system $(F)$ is consistent."}, {"y": 2018, "q": 12, "s": "B", "m": 13, "t": ["vector"], "zh": "四面體 $ABCD$ 體積、投影向量 $\\vec{DE}$、三垂線定理判斷 $\\vec{BC}\\perp\\vec{EF}$，及求兩平面夾角。", "en": "Volume of tetrahedron $ABCD$, projection $\\vec{DE}$, test if $\\vec{BC}\\perp\\vec{EF}$, and find the angle between two planes."}, {"y": 2019, "q": 1, "s": "A", "m": 4, "t": ["limits"], "zh": "設 $f(x) = \\frac{10x}{7+3x^2}$，證明差分式並從基本原理求 $f'(1)$。", "en": "Let $f(x) = \\frac{10x}{7+3x^2}$. Prove the difference identity and find $f'(1)$ from first principles."}, {"y": 2019, "q": 2, "s": "A", "m": 5, "t": ["matrix", "binomial", "diff"], "zh": "$3\\times 3$ 含 $x$ 行列式 $P(x)$：結合二項式定理求 $\\lambda$，及求 $P'(0)$。", "en": "$3\\times 3$ polynomial determinant $P(x)$: use binomial expansion to find $\\lambda$, and evaluate $P'(0)$."}, {"y": 2019, "q": 3, "s": "A", "m": 6, "t": ["integ", "rates"], "zh": "實驗液體體積變率 $\\frac{dV}{dt} = -2t$：積分判斷餘量聲稱，並由 $V = h^2+24h$ 求 $t=18$ 時的 $\\frac{dh}{dt}$。", "en": "Liquid volume rate $\\frac{dV}{dt} = -2t$: integrate to check remaining liquid claim, and find $\\frac{dh}{dt}$ at $t=18$ given $V = h^2+24h$."}, {"y": 2019, "q": 4, "s": "A", "m": 6, "t": ["curve", "volume"], "zh": "$g(x) = \\frac{\\ln x}{\\sqrt{x}}$：證明只有一個極大點，並求對應區域繞 $x$ 軸旋轉的體積。", "en": "$g(x) = \\frac{\\ln x}{\\sqrt{x}}$: prove it has only one maximum point and find the volume of revolution about the $x$-axis."}, {"y": 2019, "q": 5, "s": "A", "m": 7, "t": ["mi"], "zh": "用數學歸納法證明 $\\sum_{k=n}^{2n} \\frac{1}{k(k+1)} = \\frac{n+1}{n(2n+1)}$，並計算 $\\sum_{k=50}^{200} \\frac{1}{k(k+1)}$。", "en": "Prove $\\sum_{k=n}^{2n} \\frac{1}{k(k+1)} = \\frac{n+1}{n(2n+1)}$ by induction and evaluate $\\sum_{k=50}^{200} \\frac{1}{k(k+1)}$."}, {"y": 2019, "q": 6, "s": "A", "m": 7, "t": ["sle"], "zh": "三元線性方程組 $(E)$ 含 $\\alpha, \\beta$：唯一解範圍、表 $y$，及 $\\alpha=-4$ 不相容時 $\\beta$ 的範圍。", "en": "System $(E)$ with $\\alpha,\\beta$: range of $\\alpha$ for unique solution, express $y$, and range of $\\beta$ when $\\alpha=-4$ is inconsistent."}, {"y": 2019, "q": 7, "s": "A", "m": 7, "t": ["integ"], "zh": "兩次分部積分求 $\\int e^x\\sin(\\pi x)\\,dx$，並用代換法計算 $\\int_0^3 e^{3-x}\\sin(\\pi x)\\,dx$。", "en": "Find $\\int e^x\\sin(\\pi x)\\,dx$ by parts, and evaluate $\\int_0^3 e^{3-x}\\sin(\\pi x)\\,dx$ by substitution."}, {"y": 2019, "q": 8, "s": "A", "m": 8, "t": ["curve", "integ"], "zh": "已知 $h'(x)=\\frac{2x^2-7x+8}{x}$：判斷是否遞增函數，積分求曲線方程及拐點。", "en": "Given $h'(x)=\\frac{2x^2-7x+8}{x}$: determine if $h(x)$ is increasing, integrate to find the curve equation and points of inflexion."}, {"y": 2019, "q": 9, "s": "B", "m": 12, "t": ["tangent", "area"], "zh": "橢圓弧 $y=\\frac{1}{3}\\sqrt{12-x^2}$ 與圓弧 $y=\\sqrt{4-x^2}$ 的公切線 $L$：求切點、交點及所圍面積。", "en": "Common tangent $L$ to ellipse arc $y=\\frac{1}{3}\\sqrt{12-x^2}$ and circle arc $y=\\sqrt{4-x^2}$: find contact/intersection points and bounded area."}, {"y": 2019, "q": 10, "s": "B", "m": 13, "t": ["integ"], "zh": "三角代換求 $\\int_0^{\\frac{\\pi}{4}}\\frac{dx}{2+\\cos 2x}$；奇函數性質證 $\\int_{-a}^a f(x)\\ln(1+e^x)\\,dx = \\int_0^a xf(x)\\,dx$ 並應用。", "en": "Evaluate $\\int_0^{\\frac{\\pi}{4}}\\frac{dx}{2+\\cos 2x}$; prove $\\int_{-a}^a f(x)\\ln(1+e^x)\\,dx = \\int_0^a xf(x)\\,dx$ for odd $f(x)$ and apply it."}, {"y": 2019, "q": 11, "s": "B", "m": 12, "t": ["matrix"], "zh": "Cayley-Hamilton 關係 $M^2=aM+bI$，證明 $M^n$ 公式，判斷 $(M^n)^{-1} = A + \\frac{1}{(-5)^n}B$ 是否存在。", "en": "Cayley-Hamilton relation $M^2=aM+bI$, prove formula for $M^n$, and test existence of $A, B$ such that $(M^n)^{-1} = A + \\frac{1}{(-5)^n}B$."}, {"y": 2019, "q": 12, "s": "B", "m": 13, "t": ["vector"], "zh": "角錐 $OABC$ 體積、截距點 $P,Q,R$ 與原點投影 $D$，及點 $E\\left(\\frac{1}{p},\\frac{1}{q},\\frac{1}{r}\\right)$ 與 $D,O$ 共線關係。", "en": "Volume of pyramid $OABC$, intercepts $P,Q,R$, projection $D$ of $O$ on $\\Pi$, and collinearity of $D, O$ and $E\\left(\\frac{1}{p},\\frac{1}{q},\\frac{1}{r}\\right)$."}, {"y": 2020, "q": 1, "s": "A", "m": 4, "t": ["binomial"], "zh": "展開 $(1-x)^4$，求 $(1+kx)^9(1-x)^4$ 展開式中 $x^2$ 係數為 $-3$ 時的常數 $k$。", "en": "Expand $(1-x)^4$ and find constant $k$ if the coefficient of $x^2$ in $(1+kx)^9(1-x)^4$ is $-3$."}, {"y": 2020, "q": 2, "s": "A", "m": 4, "t": ["limits"], "zh": "設 $f(x) = \\frac{x}{\\sqrt{2+x}}$，從基本原理求 $f'(2)$。", "en": "Let $f(x) = \\frac{x}{\\sqrt{2+x}}$. Find $f'(2)$ from first principles."}, {"y": 2020, "q": 3, "s": "A", "m": 6, "t": ["trig"], "zh": "證明 $\\tan 3x$ 公式及 $\\tan x\\tan(60^\\circ-x)\\tan(60^\\circ+x) = \\tan 3x$，進而證明 $\\tan 55^\\circ\\tan 65^\\circ\\tan 75^\\circ = \\tan 85^\\circ$。", "en": "Prove $\\tan 3x$ formula and $\\tan x\\tan(60^\\circ-x)\\tan(60^\\circ+x) = \\tan 3x$; deduce $\\tan 55^\\circ\\tan 65^\\circ\\tan 75^\\circ = \\tan 85^\\circ$."}, {"y": 2020, "q": 4, "s": "A", "m": 6, "t": ["integ", "volume"], "zh": "求 $\\int \\sin^2\\theta\\,d\\theta$；以三角代換求 $y = 4x(1-x^2)^{\\frac{1}{4}}$ ($0\\le x\\le 1$) 繞 $x$ 軸旋轉的體積。", "en": "Find $\\int \\sin^2\\theta\\,d\\theta$; use substitution to find volume of revolution of $y = 4x(1-x^2)^{\\frac{1}{4}}$ about the $x$-axis."}, {"y": 2020, "q": 5, "s": "A", "m": 7, "t": ["mi"], "zh": "用數學歸納法證明 $\\sum_{k=1}^n \\frac{1}{k(k+1)(k+2)} = \\frac{n(n+3)}{4(n+1)(n+2)}$，並計算 $\\sum_{k=4}^{123}\\frac{50}{k(k+1)(k+2)}$。", "en": "Prove $\\sum_{k=1}^n \\frac{1}{k(k+1)(k+2)} = \\frac{n(n+3)}{4(n+1)(n+2)}$ by induction and evaluate $\\sum_{k=4}^{123}\\frac{50}{k(k+1)(k+2)}$."}, {"y": 2020, "q": 6, "s": "A", "m": 7, "t": ["rates"], "zh": "動點 $P(u,v)$ 在 $y = 2^{x-1}$ 上移動：判斷 $S = u^2+v^2$ 變率是否恆定，並求 $\\triangle OPQ$ 面積變率。", "en": "Moving point $P(u,v)$ on $y = 2^{x-1}$: test if $S = u^2+v^2$ increases at a constant rate and find rate of change of area of $\\triangle OPQ$."}, {"y": 2020, "q": 7, "s": "A", "m": 8, "t": ["integ", "tangent"], "zh": "由 $f'(x)=-2x+8$ 求曲線方程；求過外點 $(5,14)$ 的切點 $P$ 及 $P$ 處法線方程。", "en": "Find curve equation from $f'(x)=-2x+8$; find point of contact $P$ of tangent from $(5,14)$ and equation of normal at $P$."}, {"y": 2020, "q": 8, "s": "A", "m": 8, "t": ["matrix"], "zh": "矩陣對角化 $PM=MQ$ 及 $M^{-1}RM$，進而證明 $(\\alpha P+\\beta R)^{99} = \\alpha^{99}P + \\beta^{99}R$。", "en": "Diagonalise via $PM=MQ$ and $M^{-1}RM$, hence prove $(\\alpha P+\\beta R)^{99} = \\alpha^{99}P + \\beta^{99}R$."}, {"y": 2020, "q": 9, "s": "B", "m": 12, "t": ["curve", "area"], "zh": "$f(x)=\\frac{(x+4)^3}{(x-4)^2}$：漸近線、$f''(x)$、極值點數目判斷、拐點，及與兩軸所圍面積。", "en": "$f(x)=\\frac{(x+4)^3}{(x-4)^2}$: asymptotes, $f''(x)$, claim on number of turning points, point(s) of inflexion, and area with the axes."}, {"y": 2020, "q": 10, "s": "B", "m": 13, "t": ["integ", "trig"], "zh": "定積分對稱代換求 $\\int_{\\frac{\\pi}{12}}^{\\frac{\\pi}{6}}\\ln(\\cot x-1)\\,dx$，證 $\\cot\\frac{\\pi}{12}=2+\\sqrt{3}$，分部積分求 $\\int_{\\frac{\\pi}{12}}^{\\frac{\\pi}{6}}\\frac{x\\csc^2 x}{\\cot x-1}\\,dx$。", "en": "Symmetry substitution for $\\int_{\\frac{\\pi}{12}}^{\\frac{\\pi}{6}}\\ln(\\cot x-1)\\,dx$, prove $\\cot\\frac{\\pi}{12}=2+\\sqrt{3}$, and integrate by parts."}, {"y": 2020, "q": 11, "s": "B", "m": 13, "t": ["sle"], "zh": "三元線性方程組 $(E)$ 唯一解與無限多解；判斷是否存在至少兩個 $h$ 使解滿足 $3x^2+4y^2-7z^2=1$。", "en": "Unique and infinite solutions of system $(E)$; test if at least two values of $h$ yield a solution satisfying $3x^2+4y^2-7z^2=1$."}, {"y": 2020, "q": 12, "s": "B", "m": 12, "t": ["vector"], "zh": "向量分點與平行四邊形面積；法向量點 $N$，判斷 $\\vec{NR}\\perp\\vec{PQ}$ 及求兩平面夾角的 $\\tan\\theta$。", "en": "Section formula and parallelogram area; normal point $N$, test $\\vec{NR}\\perp\\vec{PQ}$ and find $\\tan\\theta$ between two planes."}, {"y": 2021, "q": 1, "s": "A", "m": 4, "t": ["limits"], "zh": "設 $f(x) = \\frac{1}{3x^2+4}$，從基本原理求 $f'(x)$。", "en": "Let $f(x) = \\frac{1}{3x^2+4}$. Find $f'(x)$ from first principles."}, {"y": 2021, "q": 2, "s": "A", "m": 5, "t": ["mi"], "zh": "用數學歸納法證明 $\\sum_{k=1}^n (3k^5+k^3) = \\frac{n^3(n+1)^3}{2}$。", "en": "Prove by mathematical induction that $\\sum_{k=1}^n (3k^5+k^3) = \\frac{n^3(n+1)^3}{2}$."}, {"y": 2021, "q": 3, "s": "A", "m": 6, "t": ["binomial"], "zh": "$(1-4x)^n$ 中 $x^2$ 係數為 $240$，求 $n$ 及 $(1-4x)^n\\left(1+\\frac{2}{x}\\right)^5$ 中 $x^4$ 係數。", "en": "The coefficient of $x^2$ in $(1-4x)^n$ is $240$. Find $n$ and the coefficient of $x^4$ in $(1-4x)^n\\left(1+\\frac{2}{x}\\right)^5$."}, {"y": 2021, "q": 4, "s": "A", "m": 6, "t": ["trig"], "zh": "和差化積證明 $\\cos 2x+\\cos 4x+\\cos 6x = 4\\cos x\\cos 2x\\cos 3x - 1$，並解三角方程。", "en": "Prove $\\cos 2x+\\cos 4x+\\cos 6x = 4\\cos x\\cos 2x\\cos 3x - 1$ and solve $\\cos 4\\theta+\\cos 8\\theta+\\cos 12\\theta = -1$."}, {"y": 2021, "q": 5, "s": "A", "m": 7, "t": ["curve"], "zh": "$r(x) = \\frac{x^3-x^2-2x+3}{(x-1)^2}$：求漸近線、導數，並判斷是否只有一個拐點。", "en": "$r(x) = \\frac{x^3-x^2-2x+3}{(x-1)^2}$: find asymptotes, $r'(x)$, and test a claim that there is only one point of inflexion."}, {"y": 2021, "q": 6, "s": "A", "m": 7, "t": ["tangent", "area"], "zh": "曲線 $y = e^{2x-6}$ 在 $(3,1)$ 的法線 $L$ 之 $x$ 截距 $c$，及 $L$、曲線與 $x=c$ 所圍面積。", "en": "Normal $L$ to $y = e^{2x-6}$ at $(3,1)$ has $x$-intercept $c$; find $c$ and the area bounded by $L$, the curve and $x=c$."}, {"y": 2021, "q": 7, "s": "A", "m": 7, "t": ["integ", "volume"], "zh": "分部積分求 $\\int (\\ln x)^2\\,dx$；求 $y = \\sqrt{x}\\ln(x^2+1)$ 在 $[0,1]$ 繞 $x$ 軸旋轉的體積。", "en": "Find $\\int (\\ln x)^2\\,dx$ by parts; find volume of revolution of $y = \\sqrt{x}\\ln(x^2+1)$ on $[0,1]$ about the $x$-axis."}, {"y": 2021, "q": 8, "s": "A", "m": 8, "t": ["sle"], "zh": "三元線性方程組 $(E)$ 有無限多解求 $d$ 與通解，並判斷是否存在解滿足 $xy+2xz=3$。", "en": "System $(E)$ has infinitely many solutions: find $d$, solve $(E)$, and test if a real solution satisfies $xy+2xz=3$."}, {"y": 2021, "q": 9, "s": "B", "m": 12, "t": ["integ"], "zh": "求 $\\int\\sec\\theta\\,d\\theta$ 與 $\\int\\sec^3\\theta\\,d\\theta$；證明 $\\int_{-a}^a g(x)h(x)\\,dx = \\int_0^a h(x)\\,dx$ 並計算 $\\int_{-1}^1\\frac{3^x x^2}{(3^x+3^{-x})\\sqrt{x^2+1}}\\,dx$。", "en": "Find $\\int\\sec\\theta\\,d\\theta$ and $\\int\\sec^3\\theta\\,d\\theta$; prove $\\int_{-a}^a g(x)h(x)\\,dx = \\int_0^a h(x)\\,dx$ and evaluate the definite integral."}, {"y": 2021, "q": 10, "s": "B", "m": 13, "t": ["rates"], "zh": "曲線 $y=\\sqrt{x^2+36}$ 與 $y=-\\sqrt{(20-x)^2+16}$ 間垂直線段 $PQ$ 最短長度（最優化）、長方形面積極值判斷及周界變率。", "en": "Minimum vertical distance $PQ$ between two radical curves, rectangle area claim, and rate of change of perimeter."}, {"y": 2021, "q": 11, "s": "B", "m": 12, "t": ["matrix", "trig"], "zh": "正交旋轉矩陣 $P$ 使對稱矩陣 $B=\\begin{pmatrix}1&\\sqrt{3}\\\\\\sqrt{3}&-1\\end{pmatrix}$ 對角化，求 $B^n$ 及 $(B^{-1})^{555}$。", "en": "Orthogonal rotation matrix $P$ diagonalises $B=\\begin{pmatrix}1&\\sqrt{3}\\\\\\sqrt{3}&-1\\end{pmatrix}$; prove $B^n$ and evaluate $(B^{-1})^{555}$."}, {"y": 2021, "q": 12, "s": "B", "m": 13, "t": ["vector"], "zh": "平行向量求 $s,t$、$\\triangle ABC$ 面積、四面體 $ABCD$ 體積、點面最短距離，並判斷投影點 $E$ 是否為外心。", "en": "Parallel vectors to find $s,t$, area of $\\triangle ABC$, volume of tetrahedron $ABCD$, distance from $D$ to $\\Pi$, and test if projection $E$ is circumcentre."}, {"y": 2022, "q": 1, "s": "A", "m": 4, "t": ["limits"], "zh": "設 $g(x) = \\frac{1}{\\sqrt{5x+4}}$，證明差分式並從基本原理求 $g'(1)$。", "en": "Let $g(x) = \\frac{1}{\\sqrt{5x+4}}$. Prove the difference identity and find $g'(1)$ from first principles."}, {"y": 2022, "q": 2, "s": "A", "m": 5, "t": ["trig"], "zh": "證明 $\\frac{\\tan\\theta}{1-\\cot\\theta} + \\frac{\\cot\\theta}{1-\\tan\\theta} = 1 + \\sec\\theta\\csc\\theta$，並解方程 $= 5$。", "en": "Prove $\\frac{\\tan\\theta}{1-\\cot\\theta} + \\frac{\\cot\\theta}{1-\\tan\\theta} = 1 + \\sec\\theta\\csc\\theta$ and solve the equation $= 5$."}, {"y": 2022, "q": 3, "s": "A", "m": 7, "t": ["mi"], "zh": "用數學歸納法證明 $\\sum_{k=1}^{2n} (-1)^k k^2 = n(2n+1)$，並計算 $\\sum_{k=11}^{100} (-1)^k k^2$。", "en": "Prove $\\sum_{k=1}^{2n} (-1)^k k^2 = n(2n+1)$ by induction and evaluate $\\sum_{k=11}^{100} (-1)^k k^2$."}, {"y": 2022, "q": 4, "s": "A", "m": 6, "t": ["diff", "curve"], "zh": "設 $y = (7x-2x^2)e^{-x}$，求 $\\frac{dy}{dx}$ 與 $\\frac{d^2y}{dx^2}$，並判斷是否有兩個拐點。", "en": "Let $y = (7x-2x^2)e^{-x}$. Find $\\frac{dy}{dx}$, $\\frac{d^2y}{dx^2}$ and test a claim that there are two points of inflexion."}, {"y": 2022, "q": 5, "s": "A", "m": 6, "t": ["binomial"], "zh": "$(a+x)^n$ 中 $x^2$ 係數為 $-10$，解釋為何 $a<0$ 且 $n$ 為奇數；比較 $(bx-1)^n$ 係數求 $a, b, n$。", "en": "Coefficient of $x^2$ in $(a+x)^n$ is $-10$: explain why $a<0$ and $n$ is odd; compare with $(bx-1)^n$ to find $a, b, n$."}, {"y": 2022, "q": 6, "s": "A", "m": 7, "t": ["integ"], "zh": "代換法證明 $\\int \\frac{dx}{x^2+2x+5} = \\frac{1}{2}\\tan^{-1}\\left(\\frac{x+1}{2}\\right)+C$；由切線斜率 $\\frac{2x+1}{x^2+2x+5}$ 判斷曲線是否過指定點。", "en": "Prove $\\int \\frac{dx}{x^2+2x+5} = \\frac{1}{2}\\tan^{-1}\\left(\\frac{x+1}{2}\\right)+C$; integrate slope $\\frac{2x+1}{x^2+2x+5}$ to check if curve passes through $\\left(-1,-\\frac{\\pi}{8}\\right)$."}, {"y": 2022, "q": 7, "s": "A", "m": 8, "t": ["tangent", "area", "rates"], "zh": "$y = \\ln(x+2)$ 在 $x=h$ 處切線 $L$ 與曲線及 $y$ 軸所圍面積 $A$；設 $h = 3^{-t}$ 求 $t=1$ 時的 $\\frac{dA}{dt}$。", "en": "Area $A$ bounded by $y = \\ln(x+2)$, tangent $L$ at $x=h$ and $y$-axis; given $h = 3^{-t}$, find $\\frac{dA}{dt}$ at $t=1$."}, {"y": 2022, "q": 8, "s": "A", "m": 7, "t": ["sle"], "zh": "三元線性方程組 $(E)$ 含參數 $a, k$：唯一解時表 $y$，及無限多解時求解。", "en": "System $(E)$ with parameters $a,k$: express $y$ for unique solution, and solve $(E)$ when infinitely many solutions exist."}, {"y": 2022, "q": 9, "s": "B", "m": 13, "t": ["curve", "volume"], "zh": "$f(x)=\\frac{x^2+3x}{x-1}$：漸近線、極值點、描繪圖像，及與直線 $y=10$ 所圍區域繞 $y=10$ 旋轉體積。", "en": "$f(x)=\\frac{x^2+3x}{x-1}$: asymptotes, extrema, curve sketching, and volume of revolution about $y=10$."}, {"y": 2022, "q": 10, "s": "B", "m": 12, "t": ["integ"], "zh": "$g(x)=\\cos^2 x\\cos 2x$：分部積分、計算 $\\int_0^\\pi g(x)\\,dx$、代換法求 $\\int_0^\\pi xg(x)\\,dx$ 及 $\\int_{-\\pi}^{2\\pi} xg(x)\\,dx$。", "en": "$g(x)=\\cos^2 x\\cos 2x$: integration by parts, evaluate $\\int_0^\\pi g(x)\\,dx$, $\\int_0^\\pi xg(x)\\,dx$ by substitution, and $\\int_{-\\pi}^{2\\pi} xg(x)\\,dx$."}, {"y": 2022, "q": 11, "s": "B", "m": 13, "t": ["matrix", "trig"], "zh": "旋轉矩陣等比級數求和 $I+A+\\cdots+A^n$，應用於計算 $\\sum\\cos$ 及 $\\sum\\cos^2$ 級數和。", "en": "Geometric sum $I+A+\\cdots+A^n$ of a rotation matrix, applied to evaluate $\\sum\\cos$ and $\\sum\\cos^2$ trigonometric series."}, {"y": 2022, "q": 12, "s": "B", "m": 12, "t": ["vector"], "zh": "角平分線與內心 $I$ 向量公式證明；求 $\\vec{OI}$ 及利用 $\\vec{AI}\\times\\vec{AB}$ 求內切圓半徑。", "en": "Prove angle bisector and incentre $I$ position vector formula; find $\\vec{OI}$ and use $\\vec{AI}\\times\\vec{AB}$ to find the inradius."}, {"y": 2023, "q": 1, "s": "A", "m": 5, "t": ["binomial"], "zh": "$(2-3x)^5\\left(x+\\frac{a}{x}\\right)^2$ 展開式中 $x$ 係數為 $\\frac{160}{3}$，求 $a$ 及 $x^2$ 係數。", "en": "The coefficient of $x$ in $(2-3x)^5\\left(x+\\frac{a}{x}\\right)^2$ is $\\frac{160}{3}$. Find $a$ and the coefficient of $x^2$."}, {"y": 2023, "q": 2, "s": "A", "m": 5, "t": ["limits"], "zh": "設 $f(x) = -x\\sin x$，證明差分式並從基本原理求 $f'\\left(\\frac{\\pi}{2}\\right)$。", "en": "Let $f(x) = -x\\sin x$. Prove the difference identity and find $f'\\left(\\frac{\\pi}{2}\\right)$ from first principles."}, {"y": 2023, "q": 3, "s": "A", "m": 6, "t": ["integ"], "zh": "待定係數分解 $11\\sin x + 7\\cos x = p(3\\sin x+\\cos x)+q(3\\cos x-\\sin x)$，計算 $\\int_0^{\\frac{\\pi}{4}}\\frac{11\\sin x+7\\cos x}{3\\sin x+\\cos x}\\,dx$。", "en": "Decompose $11\\sin x + 7\\cos x = p(3\\sin x+\\cos x)+q(3\\cos x-\\sin x)$ and evaluate $\\int_0^{\\frac{\\pi}{4}}\\frac{11\\sin x+7\\cos x}{3\\sin x+\\cos x}\\,dx$."}, {"y": 2023, "q": 4, "s": "A", "m": 5, "t": ["trig"], "zh": "證明 $\\cos 3x = 4\\cos^3 x - 3\\cos x$，並解三角方程 $\\sec^3 x - 6\\sec^2 x + 8 = 0$。", "en": "Prove $\\cos 3x = 4\\cos^3 x - 3\\cos x$ and solve $\\sec^3 x - 6\\sec^2 x + 8 = 0$."}, {"y": 2023, "q": 5, "s": "A", "m": 7, "t": ["matrix"], "zh": "$2\\times 2$ 矩陣滿足 $A^2+A+I=0$：證明 $A^3=I$、$A$ 非奇異，及判斷 $\\left(A^{1000}+(A^{-1})^{2000}\\right)^{-1}$ 能否表為 $\\alpha I+\\beta A$。", "en": "Given $A^2+A+I=0$: prove $A^3=I$, $A$ is non-singular, and test if $\\left(A^{1000}+(A^{-1})^{2000}\\right)^{-1}$ can be written as $\\alpha I+\\beta A$."}, {"y": 2023, "q": 6, "s": "A", "m": 7, "t": ["volume", "rates"], "zh": "繞 $y$ 軸旋轉證明球缺體積 $\\frac{\\pi}{3}h^2(3r-h)$；圓柱容器置入實心球注水，求 $\\frac{dh}{dt}$ 最大值。", "en": "Prove spherical cap volume $\\frac{\\pi}{3}h^2(3r-h)$ by revolution about $y$-axis; metal sphere in cylindrical tank, find greatest $\\frac{dh}{dt}$."}, {"y": 2023, "q": 7, "s": "A", "m": 7, "t": ["integ", "curve"], "zh": "已知切線斜率 $\\frac{k-3x}{\\sqrt{4-x^2}}$：積分求曲線方程、有極值點的 $k$ 範圍及拐點判斷。", "en": "Given tangent slope $\\frac{k-3x}{\\sqrt{4-x^2}}$: integrate for curve equation, find range of $k$ for turning point, and test for inflexion."}, {"y": 2023, "q": 8, "s": "A", "m": 8, "t": ["mi", "trig"], "zh": "用數學歸納法證明 $\\sin\\theta\\sum_{k=1}^n \\sin 2k\\theta = \\sin n\\theta\\sin(n+1)\\theta$，並求三角乘積級數和。", "en": "Prove $\\sin\\theta\\sum_{k=1}^n \\sin 2k\\theta = \\sin n\\theta\\sin(n+1)\\theta$ by induction and evaluate a trigonometric product sum."}, {"y": 2023, "q": 9, "s": "B", "m": 12, "t": ["curve", "tangent", "area"], "zh": "$f(x) = xe^{-x^2}$：求導數、極值點、切線 $L$、以 $f''(x)$ 解釋凹凸性及求曲線與 $L$、$y$ 軸所圍面積。", "en": "$f(x) = xe^{-x^2}$: derivatives, extrema, tangent $L$, concavity via $f''(x)$, and area bounded by the curve, $L$ and $y$-axis."}, {"y": 2023, "q": 10, "s": "B", "m": 12, "t": ["vector"], "zh": "空間圓 $C$ 過 $O,P,Q$：垂直條件求 $\\vec{OR}$、交點 $\\vec{OS}$、平面法向量，及投影點 $B$ 與 $O,G$ 幾何關係。", "en": "3D circle $C$ through $O,P,Q$: find $\\vec{OR}$ and $\\vec{OS}$, normal to plane $\\Pi$, and geometric relationship of $O, B$ and centre $G$."}, {"y": 2023, "q": 11, "s": "B", "m": 13, "t": ["sle"], "zh": "三元線性方程組 $(E)$ 唯一解／相容／不相容討論；判斷系統 $(F)$ 是否存在常數 $m,n$ 使 $mx+ny+z=2$。", "en": "Unique solution, consistency and inconsistency of $(E)$; test existence of constants $m,n$ independent of $s$ such that $mx+ny+z=2$."}, {"y": 2023, "q": 12, "s": "B", "m": 13, "t": ["integ"], "zh": "分部積分證 $\\int_0^1 x^2e^{ax}\\,dx$，代換法求 $\\int_0^{e-1} x(\\ln(1+x))^2\\,dx$ 及兩條三角對數定積分。", "en": "Prove $\\int_0^1 x^2e^{ax}\\,dx$ by parts, evaluate $\\int_0^{e-1} x(\\ln(1+x))^2\\,dx$ by substitution, and evaluate two trig-log definite integrals."}, {"y": 2024, "q": 1, "s": "A", "m": 3, "t": ["vector"], "zh": "已知 $|\\vec{OB}| = |\\vec{OA}| + |\\vec{AB}|$：描述 $O,A,B$ 共線幾何關係並求 $\\vec{AB}$。", "en": "Given $|\\vec{OB}| = |\\vec{OA}| + |\\vec{AB}|$, describe the collinearity of $O,A,B$ and find $\\vec{AB}$."}, {"y": 2024, "q": 2, "s": "A", "m": 5, "t": ["limits"], "zh": "求 $\\lim_{h\\to 0}\\frac{\\sqrt{x+h}-\\sqrt{x}}{h}$，並從基本原理求 $\\frac{d}{dx}\\left(e^{\\sqrt{x}}\\right)$。", "en": "Find $\\lim_{h\\to 0}\\frac{\\sqrt{x+h}-\\sqrt{x}}{h}$ and hence find $\\frac{d}{dx}\\left(e^{\\sqrt{x}}\\right)$ from first principles."}, {"y": 2024, "q": 3, "s": "A", "m": 5, "t": ["binomial"], "zh": "$\\left(x^m - \\frac{2}{x}\\right)^{24}$ 降冪展開首三項，第 $19$ 項為常數項，求 $m$ 及 $x^{60}$ 係數。", "en": "First 3 terms of $\\left(x^m - \\frac{2}{x}\\right)^{24}$ in descending powers; 19th term is constant, find $m$ and coefficient of $x^{60}$."}, {"y": 2024, "q": 4, "s": "A", "m": 5, "t": ["trig"], "zh": "證明 $\\csc 2x - \\cot 2x = \\tan x$，並解 $(\\csc 3\\theta-\\cot 3\\theta)(\\csc\\theta-\\cot\\theta) = 1$。", "en": "Prove $\\csc 2x - \\cot 2x = \\tan x$ and solve $(\\csc 3\\theta-\\cot 3\\theta)(\\csc\\theta-\\cot\\theta) = 1$."}, {"y": 2024, "q": 5, "s": "A", "m": 6, "t": ["integ"], "zh": "用分部積分法證明 $\\int \\cos(k\\ln x)\\,dx$，進而計算 $\\int_1^e \\sin^2(\\pi\\ln x)\\,dx$。", "en": "Prove $\\int \\cos(k\\ln x)\\,dx$ by integration by parts, and hence evaluate $\\int_1^e \\sin^2(\\pi\\ln x)\\,dx$."}, {"y": 2024, "q": 6, "s": "A", "m": 6, "t": ["sle", "trig"], "zh": "解齊次二條三元方程組，並判斷是否存在唯一解滿足 $\\sin x + \\cos y - \\cos z = 0$。", "en": "Solve a homogeneous 2-equation linear system and test a claim on a unique solution satisfying $\\sin x + \\cos y - \\cos z = 0$."}, {"y": 2024, "q": 7, "s": "A", "m": 6, "t": ["diff", "tangent"], "zh": "隱函數求導 $x^2y + 2xy^2 + 8 = 0$，判斷是否存在兩條平行於 $x+2y+1=0$ 的切線。", "en": "Implicit differentiation of $x^2y + 2xy^2 + 8 = 0$; test a claim that two tangents are parallel to $x+2y+1=0$."}, {"y": 2024, "q": 8, "s": "A", "m": 7, "t": ["mi"], "zh": "用數學歸納法證明 $\\sum_{r=1}^n r(2^{-r}) = 2 - (n+2)2^{-n}$，並計算兩組有限級數和。", "en": "Prove $\\sum_{r=1}^n r(2^{-r}) = 2 - (n+2)2^{-n}$ by induction and evaluate two related finite series."}, {"y": 2024, "q": 9, "s": "A", "m": 7, "t": ["rates", "trig"], "zh": "兩輛玩具車向東行駛，證明 $\\tan\\theta = \\frac{15t}{2(t^2+25)}$，求 $T$ 及 $t=T$ 時 $\\theta$ 的變率。", "en": "Two toy cars moving east: prove $\\tan\\theta = \\frac{15t}{2(t^2+25)}$, find $T$ and the rate of change of $\\theta$ at $t=T$."}, {"y": 2024, "q": 10, "s": "B", "m": 13, "t": ["curve", "area"], "zh": "$f(x)=\\frac{2(x+2)^2}{2x^2+6x+5}$：漸近線、導數、極值點、描繪圖像，及與兩軸所圍面積。", "en": "$f(x)=\\frac{2(x+2)^2}{2x^2+6x+5}$: asymptotes, $f'(x)$, extrema, sketch graph, and area bounded by the curve and axes."}, {"y": 2024, "q": 11, "s": "B", "m": 12, "t": ["integ"], "zh": "三角代換求 $\\int\\frac{dx}{x^2+a^2}$；奇偶函數證 $\\int_{-c}^c \\frac{g(x)}{1+e^{h(x)}}\\,dx = \\int_0^c g(x)\\,dx$ 並計算定積分。", "en": "Find $\\int\\frac{dx}{x^2+a^2}$ by substitution; prove $\\int_{-c}^c \\frac{g(x)}{1+e^{h(x)}}\\,dx = \\int_0^c g(x)\\,dx$ for even $g$, odd $h$, and evaluate."}, {"y": 2024, "q": 12, "s": "B", "m": 13, "t": ["sle", "vector"], "zh": "(a) 三元線性方程組唯一解；(b) 三維向量垂直與叉積 $\\mathbf{u}\\times\\mathbf{v}$，判斷平行四邊形面積能否為 $9$。", "en": "(a) Unique solution of linear system $(E)$; (b) 3D vector perpendicularity and $\\mathbf{u}\\times\\mathbf{v}$, test if parallelogram area can be $9$."}, {"y": 2024, "q": 13, "s": "B", "m": 12, "t": ["matrix"], "zh": "矩陣 $A, B$：計算 $A-6A^{-1}$ 與 $ABA^{-1}$，求 $B^n$，判斷 $A^{2k}B^{2k}(A^{-1})^{2k}=(ABA^{-1})^{2k}$ 並求 $999$ 次方。", "en": "Matrices $A,B$: evaluate $A-6A^{-1}$ and $ABA^{-1}$, find $B^n$, test $A^{2k}B^{2k}(A^{-1})^{2k}=(ABA^{-1})^{2k}$, and evaluate the 999th power."}, {"y": 2025, "q": 1, "s": "A", "m": 4, "t": ["binomial"], "zh": "$(1+mx)(1+5x)^n$ 中 $x$ 與 $x^2$ 係數分別為 $27$ 及 $285$，求 $m$ 及 $n$。", "en": "The coefficients of $x$ and $x^2$ in $(1+mx)(1+5x)^n$ are $27$ and $285$. Find $m$ and $n$."}, {"y": 2025, "q": 2, "s": "A", "m": 5, "t": ["limits"], "zh": "設 $f(x) = \\frac{2x}{\\tan x}$，證明差分式並從基本原理求 $f'\\left(\\frac{\\pi}{4}\\right)$。", "en": "Let $f(x) = \\frac{2x}{\\tan x}$. Prove the difference identity and find $f'\\left(\\frac{\\pi}{4}\\right)$ from first principles."}, {"y": 2025, "q": 3, "s": "A", "m": 6, "t": ["diff", "integ"], "zh": "對數求導 $\\frac{d}{dx}\\ln(\\sqrt{x^4+9}-x^2)$ 求 $k$；已知切線斜率 $\\frac{4x^3-x}{\\sqrt{x^4+9}}$ 及過 $(2,5)$，判斷是否過 $(-2,5)$。", "en": "Differentiate $\\ln(\\sqrt{x^4+9}-x^2)$ to find $k$; integrate tangent slope $\\frac{4x^3-x}{\\sqrt{x^4+9}}$ through $(2,5)$ to check $(-2,5)$."}, {"y": 2025, "q": 4, "s": "A", "m": 3, "t": ["matrix"], "zh": "$2\\times 2$ 矩陣 $C, D$ 滿足交換律 $CD = DC$，求實數 $k$。", "en": "Find real $k$ such that $2\\times 2$ matrices $C$ and $D$ commute ($CD = DC$)."}, {"y": 2025, "q": 5, "s": "A", "m": 6, "t": ["mi"], "zh": "用數學歸納法證明 $\\sum_{k=1}^n (-1)^k k^2(k^2-1) = \\frac{(-1)^n(n-1)n(n+1)(n+2)}{2}$，並計算 $k=10$ 至 $60$ 的和。", "en": "Prove $\\sum_{k=1}^n (-1)^k k^2(k^2-1) = \\frac{(-1)^n(n-1)n(n+1)(n+2)}{2}$ by induction and evaluate the sum from $k=10$ to $60$."}, {"y": 2025, "q": 6, "s": "A", "m": 5, "t": ["trig"], "zh": "化簡 $\\frac{\\sec x+\\tan x}{\\csc x-\\cot x}+\\frac{\\sec x-\\tan x}{\\csc x+\\cot x}=h\\sec x\\csc x+k$，並解三角方程。", "en": "Find constants $h,k$ in $\\frac{\\sec x+\\tan x}{\\csc x-\\cot x}+\\frac{\\sec x-\\tan x}{\\csc x+\\cot x}=h\\sec x\\csc x+k$ and solve the trig equation."}, {"y": 2025, "q": 7, "s": "A", "m": 6, "t": ["matrix", "binomial"], "zh": "設 $A=B-I$，求 $A^3$ 及 $A^n$，用二項式展開 $(I+A)^n$ 表 $B^n$，判斷 $A^m-B^m$ 能否奇異。", "en": "Let $A=B-I$: find $A^3$ and $A^n$, use binomial expansion $(I+A)^n$ for $B^n$, and test if $A^m-B^m$ can be singular."}, {"y": 2025, "q": 8, "s": "A", "m": 7, "t": ["rates"], "zh": "拋物線 $y = x^2+4$ 構成四邊形面積 $A(h)$，設 $h = 3-2e^{-t}$，判斷 $\\frac{dA}{dt}$ 是否只有一個極大值。", "en": "Quadrilateral area $A(h)$ under $y = x^2+4$; given $h = 3-2e^{-t}$, test a claim that $\\frac{dA}{dt}$ has only one maximum value."}, {"y": 2025, "q": 9, "s": "A", "m": 8, "t": ["integ", "volume"], "zh": "代換法證明 $\\int \\frac{dx}{(1+x^2)^2} = \\frac{1}{2}\\tan^{-1}x + \\frac{x}{2(1+x^2)} + C$；求 $y = \\frac{1}{1+3x^2}$ 在 $[0,1]$ 繞 $x$ 軸旋轉體積。", "en": "Prove $\\int \\frac{dx}{(1+x^2)^2} = \\frac{1}{2}\\tan^{-1}x + \\frac{x}{2(1+x^2)} + C$ by substitution; find volume of revolution of $y = \\frac{1}{1+3x^2}$ about $x$-axis."}, {"y": 2025, "q": 10, "s": "B", "m": 12, "t": ["curve", "area"], "zh": "$f(x)=\\frac{x^3+25x}{x^2+3}$：漸近線、遞增性、原點旋轉對稱、拐點，及與過拐點直線 $L$ 所圍面積。", "en": "$f(x)=\\frac{x^3+25x}{x^2+3}$: asymptotes, monotonicity, rotational symmetry, points of inflexion, and area bounded with line $L$."}, {"y": 2025, "q": 11, "s": "B", "m": 13, "t": ["integ", "trig"], "zh": "求 $\\int_0^\\pi e^{-x}\\sin(2mx)\\,dx$；積化和差求 $\\int e^{-x}\\sin 5x\\cos 3x\\,dx$ 及對數三角定積分。", "en": "Evaluate $\\int_0^\\pi e^{-x}\\sin(2mx)\\,dx$, use product-to-sum for $\\int e^{-x}\\sin 5x\\cos 3x\\,dx$, and evaluate a log-trig definite integral."}, {"y": 2025, "q": 12, "s": "B", "m": 12, "t": ["sle"], "zh": "三元線性方程組 $(E)$ 唯一解與無限多解；求常數 $k$ 範圍使所有解滿足 $kx+y+4kz^2 > 0$。", "en": "Unique and infinite solutions of system $(E)$; find range of $k$ such that all solutions satisfy $kx+y+4kz^2 > 0$."}, {"y": 2025, "q": 13, "s": "B", "m": 13, "t": ["vector"], "zh": "三維點 $A,B,C$ 與平面 $\\Pi$：求 $\\vec{AB}\\times\\vec{AC}$、投影向量 $\\vec{ED}$ 與 $\\vec{EA}$、分點比例 $t$ 及角錐 $ABDF$ 體積。", "en": "3D points $A,B,C$ on plane $\\Pi$: find $\\vec{AB}\\times\\vec{AC}$, projections $\\vec{ED}$ and $\\vec{EA}$, ratio $t$, and volume of pyramid $ABDF$."}, {"y": 2026, "q": 1, "s": "A", "m": 4, "t": ["limits"], "zh": "設 $f(x) = x^2\\ln x$ ($x>0$)，從基本原理求 $f'(x)$。", "en": "Let $f(x) = x^2\\ln x$ ($x>0$). Find $f'(x)$ from first principles."}, {"y": 2026, "q": 2, "s": "A", "m": 6, "t": ["mi"], "zh": "用數學歸納法證明 $\\sum_{k=1}^n \\frac{1}{1+2+\\cdots+k} = \\frac{2n}{n+1}$，並計算偶數和分母級數。", "en": "Prove $\\sum_{k=1}^n \\frac{1}{1+2+\\cdots+k} = \\frac{2n}{n+1}$ by induction and evaluate the even-sum denominator series."}, {"y": 2026, "q": 3, "s": "A", "m": 6, "t": ["sle"], "zh": "齊次三元線性方程組 $(E)$ 有非平凡解：以 $p$ 表 $q$、求 $q$ 範圍及 $p=3$ 時求解。", "en": "Homogeneous linear system $(E)$ has non-trivial solutions: express $q$ in terms of $p$, find range of $q$, and solve for $p=3$."}, {"y": 2026, "q": 4, "s": "A", "m": 6, "t": ["trig"], "zh": "證明 $1 - \\cos 2x + \\cos 4x - \\cos 6x = 4\\sin x\\cos 2x\\sin 3x$，並解三角方程。", "en": "Prove $1 - \\cos 2x + \\cos 4x - \\cos 6x = 4\\sin x\\cos 2x\\sin 3x$ and solve $1-\\cos 2x+\\cos 4x-\\cos 6x = 4\\cos x\\cos 2x\\cos 3x$."}, {"y": 2026, "q": 5, "s": "A", "m": 6, "t": ["integ"], "zh": "判斷 $g(x) = \\frac{x^2(a^x-a^{2x})}{1+a^{3x}}$ 是否奇函數，並計算 $\\int_{-2026}^{2026}\\frac{2^{x+2}x^2-4^{x+1}x^2+8^x}{1+8^x}\\,dx$。", "en": "Determine if $g(x) = \\frac{x^2(a^x-a^{2x})}{1+a^{3x}}$ is odd, and hence evaluate $\\int_{-2026}^{2026}\\frac{2^{x+2}x^2-4^{x+1}x^2+8^x}{1+8^x}\\,dx$."}, {"y": 2026, "q": 6, "s": "A", "m": 6, "t": ["binomial"], "zh": "化簡 $\\left(x+\\frac{1}{x^2}\\right)^{n+2}\\left(x^2-\\frac{1}{x}\\right)^n$，求最小正整數 $r$ 使其係數非零，並判斷常數項存在性。", "en": "Simplify $\\left(x+\\frac{1}{x^2}\\right)^{n+2}\\left(x^2-\\frac{1}{x}\\right)^n$, find least positive integer $r$ with non-zero coefficient, and test constant term claim."}, {"y": 2026, "q": 7, "s": "A", "m": 8, "t": ["integ", "volume"], "zh": "代換法求 $\\int x\\sqrt{x^2+a}\\,dx$ 與 $\\int \\left(\\frac{1}{x+\\sqrt{x^2+a}}\\right)^2 dx$；求 $y=\\frac{x}{x^3+\\sqrt{x^6+36}}$ 繞 $x$ 軸旋轉體積。", "en": "Find $\\int x\\sqrt{x^2+a}\\,dx$ and $\\int \\left(\\frac{1}{x+\\sqrt{x^2+a}}\\right)^2 dx$; find volume of revolution of $y=\\frac{x}{x^3+\\sqrt{x^6+36}}$ about $x$-axis."}, {"y": 2026, "q": 8, "s": "A", "m": 8, "t": ["integ", "curve"], "zh": "切線斜率 $\\frac{x^2+4x+k}{(x-2)^4}$ 且過 $(3,-9)$：表水平漸近線，討論 $k>6$ 與 $k<6$ 時拐點數目。", "en": "Tangent slope $\\frac{x^2+4x+k}{(x-2)^4}$ through $(3,-9)$: express horizontal asymptote, and discuss points of inflexion for $k>6$ and $k<6$."}, {"y": 2026, "q": 9, "s": "B", "m": 13, "t": ["curve", "tangent", "area", "rates"], "zh": "曲線 $y = xe^{-x}$ 極大點、切線三角形最大面積 $\\alpha$、曲線所圍面積 $\\beta$ 及相關變率 $\\frac{d\\alpha}{dt} = \\frac{d\\beta}{dt}$。", "en": "Curve $y = xe^{-x}$: maximum point, greatest tangent triangle area $\\alpha$, bounded area $\\beta$, and related rates $\\frac{d\\alpha}{dt} = \\frac{d\\beta}{dt}$."}, {"y": 2026, "q": 10, "s": "B", "m": 12, "t": ["integ"], "zh": "分部積分求 $\\int_{\\frac{\\pi}{6}}^{\\frac{\\pi}{3}}\\cos 2x\\ln(\\tan x)\\,dx$、對稱性求 $\\int\\cos^2 x\\ln(\\tan x)\\,dx$ 及代換求 $\\int_0^{\\ln 3}\\frac{xe^x}{(e^{2x}+3)^2}\\,dx$。", "en": "By parts for $\\int_{\\frac{\\pi}{6}}^{\\frac{\\pi}{3}}\\cos 2x\\ln(\\tan x)\\,dx$, symmetry for $\\int\\cos^2 x\\ln(\\tan x)\\,dx$, and evaluate $\\int_0^{\\ln 3}\\frac{xe^x}{(e^{2x}+3)^2}\\,dx$."}, {"y": 2026, "q": 11, "s": "B", "m": 12, "t": ["matrix"], "zh": "求特徵值 $\\lambda_1,\\lambda_2$ 及對角化 $AP=PD$；設 $B = A^n-10A-12I$ 為奇異求 $n$，並求 $B+B^2+\\cdots+B^{10}$。", "en": "Find eigenvalues $\\lambda_1,\\lambda_2$ and $P$ for $AP=PD$; find $n$ when $B = A^n-10A-12I$ is singular, and evaluate $B+B^2+\\cdots+B^{10}$."}, {"y": 2026, "q": 12, "s": "B", "m": 13, "t": ["vector"], "zh": "等腰 $\\triangle PQR$ 分點向量、外心坐標、圓錐體積，及判斷頂點 $Z$ 沿 $\\vec{OR}$ 移動時體積是否不變。", "en": "Isosceles $\\triangle PQR$: section vector, circumcentre, volume of circular cone, and test if cone volume is independent of $k$ along $\\vec{OR}$."}];
+const YEARS = [2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026];
+
+const topicMap = Object.fromEntries(TOPICS.map(t => [t.id, t]));
+
+const I18N = {
+  zh: {
+    pageTitle: "HKDSE 數學延伸部分單元二（M2）歷屆試題課題分析（2012–2026）",
+    hdrTitle: "HKDSE 數學延伸部分單元二（M2）歷屆試題課題分析",
+    hdrSub: "完整涵蓋 2012 – 2026 年共 15 屆公開試試卷｜LaTeX 數學公式排版 · 中英雙語切換",
+    statYears: "屆公開試 (2012–2026)",
+    statQs: "道歷屆試題",
+    statTopics: "個核心課題",
+    tabMatrix: "📊 歷屆課題對照表",
+    tabTopic: "📚 按課題查閱",
+    tabYear: "📅 按年份查閱",
+    searchPlaceholder: "搜尋中／英文關鍵字（如：拐點、inflexion、對角化、2026）...",
+    closeSearch: "返回目前頁面",
+    lblCatFilter: "範疇篩選：",
+    chipCatAll: "全部範疇",
+    chipCatFound: "基礎知識",
+    chipCatCalc: "微積分",
+    chipCatAlg: "代數",
+    lblSecFilter: "卷別篩選：",
+    chipSecAll: "全部 (甲+乙部)",
+    chipSecA: "只看甲部 (Sec A)",
+    chipSecB: "只看乙部 (Sec B)",
+    legSecA: "甲部 (Sec A)",
+    legSecB: "乙部 (Sec B)",
+    legHint: "點擊題號可查看 LaTeX 題目摘要",
+    thTopic: "課題（點擊進入詳情）",
+    thFreq: "出現年份",
+    yearUnit: "年",
+    qUnit: "題",
+    markUnit: "分",
+    secAShort: "甲部",
+    secBShort: "乙部",
+    secALong: "甲部 Section A",
+    secBLong: "乙部 Section B",
+    showAllYears: "顯示全部年份",
+    sortDesc: "排序：新 → 舊 (2026–2012)",
+    sortAsc: "排序：舊 → 新 (2012–2026)",
+    kpiYears: (pct) => `出現年份（${pct}%）`,
+    kpiTotalQs: "歷屆累計題數",
+    kpiSecA: "甲部 (Sec A)",
+    kpiSecB: "乙部 (Sec B)",
+    timelineHint: "歷屆出現年份分佈（藍色代表該年有考核，點擊年份可單獨篩選）：",
+    yearPaperTitle: (y) => `${y} HKDSE M2 試卷逐題分析`,
+    yearPaperSub: (total, aLast, bFirst, bLast, marks) => `全卷共 ${total} 題（甲部 Q1–Q${aLast}，乙部 Q${bFirst}–Q${bLast}）｜總分 ${marks} 分`,
+    modalTitle: (y, q) => `${y} HKDSE M2 — 第 ${q} 題 (Q${q})`,
+    modalTagLabel: "所屬課題（點擊可切換至該課題）：",
+    modalGoYear: "查看該年全卷",
+    modalClose: "關閉",
+    searchTitle: (kw, n) => `搜尋「${kw}」：共找到 ${n} 題`,
+    searchEmpty: "找不到符合條件的試題，請嘗試其他中／英文關鍵字（例如：拐點、inflexion、旋轉體、對角化、外心）。",
+    clickYearTip: (y) => `點擊查看 ${y} 年全卷`,
+    clickQTip: (y, q, m) => `${y} Q${q} (${m}分) — 點擊查看公式詳情`,
+    tlHitTip: (y) => `點擊篩選 ${y} 年題目`,
+    tlMissTip: (y) => `${y} 年未出現此課題`,
+    footer: "資料整理自 2012 – 2026 年香港中學文憑試（HKDSE）數學延伸部分單元二（M2）歷屆試卷（全 15 屆共 187 題）。數學公式採用 KaTeX（LaTeX）引擎即時渲染。"
+  },
+  en: {
+    pageTitle: "HKDSE Mathematics Extended Part Module 2 (M2) Past Paper Analysis (2012–2026)",
+    hdrTitle: "HKDSE Mathematics M2 Past Paper Topic Analysis",
+    hdrSub: "Complete 2012 – 2026 Public Exam Papers (15 Years) | LaTeX Math Rendering · Bilingual ZH/EN",
+    statYears: "Exam Years (2012–2026)",
+    statQs: "Past Paper Questions",
+    statTopics: "Core Topics",
+    tabMatrix: "📊 Topic Matrix",
+    tabTopic: "📚 By Topic",
+    tabYear: "📅 By Year",
+    searchPlaceholder: "Search keywords in EN or ZH (e.g. inflexion, volume, 2026, 拐點)...",
+    closeSearch: "Close Search",
+    lblCatFilter: "Area:",
+    chipCatAll: "All Areas",
+    chipCatFound: "Foundation",
+    chipCatCalc: "Calculus",
+    chipCatAlg: "Algebra",
+    lblSecFilter: "Section:",
+    chipSecAll: "All (Sec A + B)",
+    chipSecA: "Section A Only",
+    chipSecB: "Section B Only",
+    legSecA: "Section A",
+    legSecB: "Section B",
+    legHint: "Click any question number to view LaTeX summary",
+    thTopic: "Topic (Click for details)",
+    thFreq: "Frequency",
+    yearUnit: "yrs",
+    qUnit: "Qs",
+    markUnit: "marks",
+    secAShort: "Sec A",
+    secBShort: "Sec B",
+    secALong: "Section A",
+    secBLong: "Section B",
+    showAllYears: "Show All Years",
+    sortDesc: "Sort: Newest → Oldest (2026–2012)",
+    sortAsc: "Sort: Oldest → Newest (2012–2026)",
+    kpiYears: (pct) => `Years Tested (${pct}%)`,
+    kpiTotalQs: "Total Questions",
+    kpiSecA: "Section A",
+    kpiSecB: "Section B",
+    timelineHint: "Yearly appearance (blue = tested; click a year to filter):",
+    yearPaperTitle: (y) => `${y} HKDSE M2 Question-by-Question Breakdown`,
+    yearPaperSub: (total, aLast, bFirst, bLast, marks) => `${total} Questions (Sec A: Q1–Q${aLast}, Sec B: Q${bFirst}–Q${bLast}) | Total ${marks} Marks`,
+    modalTitle: (y, q) => `${y} HKDSE M2 — Question ${q} (Q${q})`,
+    modalTagLabel: "Topics (click to switch to topic view):",
+    modalGoYear: "View Full Paper",
+    modalClose: "Close",
+    searchTitle: (kw, n) => `Search "${kw}": ${n} question${n === 1 ? '' : 's'} found`,
+    searchEmpty: "No matching questions found. Try other keywords (e.g. inflexion, induction, diagonalise, volume, circumcentre).",
+    clickYearTip: (y) => `Click to view full ${y} paper`,
+    clickQTip: (y, q, m) => `${y} Q${q} (${m} marks) — Click for details`,
+    tlHitTip: (y) => `Click to filter ${y} questions`,
+    tlMissTip: (y) => `Not tested in ${y}`,
+    footer: "Compiled from 2012 – 2026 HKDSE Mathematics Extended Part Module 2 (M2) past papers (15 years, 187 questions). Mathematical expressions are rendered with KaTeX (LaTeX)."
+  }
+};
+
+const KATEX_OPTS = {
+  delimiters: [
+    { left: "$$", right: "$$", display: true },
+    { left: "$", right: "$", display: false }
+  ],
+  throwOnError: false
+};
+
+function renderMathIn(el) {
+  if (typeof renderMathInElement === 'function' && el) {
+    renderMathInElement(el, KATEX_OPTS);
+  }
+}
+
+function renderAllMath() {
+  renderMathIn(document.body);
+}
+
+function escapeHtml(str) {
+  return str
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function plainText(str) {
+  return str
+    .replace(/\$/g, '')
+    .replace(/\\(frac|left|right|vec|operatorname|text|triangle|cdot|times|le|ge|ne|perp|to|cdots|sum|int|lim)/g, ' ')
+    .replace(/[{}]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+let savedLang = 'zh';
+try {
+  const stored = localStorage.getItem('hkdse_m2_lang');
+  if (stored === 'en' || stored === 'zh') savedLang = stored;
+} catch (e) {}
+
+let state = {
+  lang: savedLang,
+  view: 'matrix',
+  catFilter: 'ALL',
+  secFilter: 'ALL',
+  selectedTopic: 'binomial',
+  selectedTopicYear: null,
+  selectedYear: 2026,
+  topicSortDesc: true
+};
+
+function T() { return I18N[state.lang]; }
+function topicName(t) { return state.lang === 'zh' ? t.zh : t.en; }
+function topicAltName(t) { return state.lang === 'zh' ? t.en : t.zh; }
+function catLabel(t) { return state.lang === 'zh' ? t.cat_zh : t.cat_en; }
+function qDesc(q) { return state.lang === 'zh' ? q.zh : q.en; }
+
+function setLang(lang) {
+  state.lang = lang;
+  try { localStorage.setItem('hkdse_m2_lang', lang); } catch (e) {}
+  document.documentElement.lang = lang === 'zh' ? 'zh-HK' : 'en-HK';
+  document.getElementById('btnLangZh').classList.toggle('active', lang === 'zh');
+  document.getElementById('btnLangEn').classList.toggle('active', lang === 'en');
+  applyStaticTranslations();
+  renderCurrentView();
+  if (document.getElementById('searchResultsWrap').classList.contains('active')) {
+    runSearch();
+  }
+  if (document.getElementById('qModal').classList.contains('open') && currentModalQ) {
+    openModal(currentModalQ.y, currentModalQ.q);
+  }
+}
+
+function applyStaticTranslations() {
+  const t = T();
+  document.title = t.pageTitle;
+  document.getElementById('hdrTitle').textContent = t.hdrTitle;
+  document.getElementById('hdrSub').textContent = t.hdrSub;
+  document.getElementById('statYears').textContent = t.statYears;
+  document.getElementById('statQs').textContent = t.statQs;
+  document.getElementById('statTopics').textContent = t.statTopics;
+  document.getElementById('tabMatrix').textContent = t.tabMatrix;
+  document.getElementById('tabTopic').textContent = t.tabTopic;
+  document.getElementById('tabYear').textContent = t.tabYear;
+  document.getElementById('globalSearch').placeholder = t.searchPlaceholder;
+  document.getElementById('closeSearchBtn').textContent = t.closeSearch;
+  document.getElementById('lblCatFilter').textContent = t.lblCatFilter;
+  document.getElementById('chipCatAll').textContent = t.chipCatAll;
+  document.getElementById('chipCatFound').textContent = t.chipCatFound;
+  document.getElementById('chipCatCalc').textContent = t.chipCatCalc;
+  document.getElementById('chipCatAlg').textContent = t.chipCatAlg;
+  document.getElementById('lblSecFilter').textContent = t.lblSecFilter;
+  document.getElementById('chipSecAll').textContent = t.chipSecAll;
+  document.getElementById('chipSecA').textContent = t.chipSecA;
+  document.getElementById('chipSecB').textContent = t.chipSecB;
+  document.getElementById('legSecA').textContent = t.legSecA;
+  document.getElementById('legSecB').textContent = t.legSecB;
+  document.getElementById('legHint').textContent = t.legHint;
+  document.getElementById('modalTagLabel').textContent = t.modalTagLabel;
+  document.getElementById('modalGoYear').textContent = t.modalGoYear;
+  document.getElementById('modalOkBtn').textContent = t.modalClose;
+  document.getElementById('footerText').textContent = t.footer;
+}
+
+// Navigation Tabs
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => switchView(btn.dataset.view));
+});
+
+function switchView(viewName) {
+  state.view = viewName;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.view === viewName));
+  document.querySelectorAll('.view-section').forEach(s => s.classList.toggle('active', s.id === 'view-' + viewName));
+  renderCurrentView();
+}
+
+function renderCurrentView() {
+  if (state.view === 'matrix') renderMatrix();
+  if (state.view === 'topic') renderTopicView();
+  if (state.view === 'year') renderYearView();
+}
+
+// Matrix Filters
+document.querySelectorAll('.chip[data-cat]').forEach(chip => {
+  chip.addEventListener('click', () => {
+    state.catFilter = chip.dataset.cat;
+    document.querySelectorAll('.chip[data-cat]').forEach(c => c.classList.toggle('active', c === chip));
+    renderMatrix();
+  });
+});
+document.querySelectorAll('.chip[data-sec]').forEach(chip => {
+  chip.addEventListener('click', () => {
+    state.secFilter = chip.dataset.sec;
+    document.querySelectorAll('.chip[data-sec]').forEach(c => c.classList.toggle('active', c === chip));
+    renderMatrix();
+  });
+});
+
+// Render Matrix
+function renderMatrix() {
+  const tr = T();
+  const headRow = document.getElementById('matrixHeadRow');
+  headRow.innerHTML = `<th class="col-topic">${tr.thTopic}</th><th>${tr.thFreq}</th>` +
+    YEARS.map(y => `<th class="year-th" title="${tr.clickYearTip(y)}" onclick="jumpToYear(${y})">${y}</th>`).join('');
+
+  const tbody = document.getElementById('matrixBody');
+  const filteredTopics = TOPICS.filter(t => state.catFilter === 'ALL' || t.cat_en === state.catFilter);
+
+  tbody.innerHTML = filteredTopics.map(t => {
+    const qsForTopic = QUESTIONS.filter(q =>
+      q.t.includes(t.id) && (state.secFilter === 'ALL' || q.s === state.secFilter)
+    );
+    const hitYears = new Set(qsForTopic.map(q => q.y));
+    const freqClass = hitYears.size === 15 ? 'freq-full' : (hitYears.size >= 12 ? 'freq-high' : 'freq-med');
+
+    const cells = YEARS.map(y => {
+      const yQs = qsForTopic.filter(q => q.y === y);
+      if (yQs.length === 0) return `<td><span class="empty-dash">—</span></td>`;
+      return `<td><div class="q-cell">${yQs.map(q =>
+        `<span class="q-pill sec-${q.s}" onclick="openModal(${q.y}, ${q.q})" title="${tr.clickQTip(q.y, q.q, q.m)}">Q${q.q}</span>`
+      ).join('')}</div></td>`;
+    }).join('');
+
+    return `<tr>
+      <td class="col-topic" onclick="jumpToTopic('${t.id}')">
+        <span class="cat-tag cat-${t.cat_en}">${catLabel(t)}</span>
+        <span class="topic-title">${topicName(t)}</span>
+        <span class="topic-sub">${topicAltName(t)}</span>
+      </td>
+      <td><span class="freq-badge ${freqClass}">${hitYears.size}/15 ${tr.yearUnit}</span></td>
+      ${cells}
+    </tr>`;
+  }).join('');
+}
+
+// Render Topic Explorer
+function renderTopicView() {
+  const tr = T();
+  const sidebar = document.getElementById('topicSidebar');
+  const cats = [
+    { key: 'Foundation', label: state.lang === 'zh' ? '基礎知識' : 'Foundation' },
+    { key: 'Calculus', label: state.lang === 'zh' ? '微積分' : 'Calculus' },
+    { key: 'Algebra', label: state.lang === 'zh' ? '代數' : 'Algebra' }
+  ];
+  sidebar.innerHTML = cats.map(c => {
+    const items = TOPICS.filter(t => t.cat_en === c.key).map(t => {
+      const cnt = QUESTIONS.filter(q => q.t.includes(t.id)).length;
+      const active = state.selectedTopic === t.id ? 'active' : '';
+      return `<button class="topic-nav-btn ${active}" onclick="selectTopic('${t.id}')">
+        <span>${topicName(t)}</span>
+        <span class="topic-nav-count">${cnt} ${tr.qUnit}</span>
+      </button>`;
+    }).join('');
+    return `<div class="side-cat-title">${c.label}</div>${items}`;
+  }).join('');
+
+  const topic = topicMap[state.selectedTopic];
+  const allQs = QUESTIONS.filter(q => q.t.includes(topic.id));
+  const hitYears = new Set(allQs.map(q => q.y));
+  const secACount = allQs.filter(q => q.s === 'A').length;
+  const secBCount = allQs.filter(q => q.s === 'B').length;
+
+  const displayQs = allQs
+    .filter(q => !state.selectedTopicYear || q.y === state.selectedTopicYear)
+    .sort((a, b) => state.topicSortDesc ? (b.y - a.y || a.q - b.q) : (a.y - b.y || a.q - b.q));
+
+  const timelineHtml = YEARS.map(y => {
+    const hit = hitYears.has(y);
+    const sel = state.selectedTopicYear === y ? 'selected' : '';
+    const click = hit ? `onclick="toggleTopicYear(${y})"` : '';
+    const title = hit ? tr.tlHitTip(y) : tr.tlMissTip(y);
+    return `<div class="tl-year ${hit ? 'hit' : ''} ${sel}" ${click} title="${title}">${y}</div>`;
+  }).join('');
+
+  const detail = document.getElementById('topicDetailPanel');
+  detail.innerHTML = `
+    <div class="panel-header">
+      <div>
+        <span class="cat-tag cat-${topic.cat_en}">${catLabel(topic)}</span>
+        <h2>${topicName(topic)}</h2>
+        <div class="en-sub">${topicAltName(topic)}</div>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        ${state.selectedTopicYear ? `<button class="btn-secondary" onclick="toggleTopicYear(null)">${tr.showAllYears}</button>` : ''}
+        <button class="btn-secondary" onclick="toggleTopicSort()">
+          ${state.topicSortDesc ? tr.sortDesc : tr.sortAsc}
+        </button>
+      </div>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi-card"><div class="k-val">${hitYears.size} / 15 ${tr.yearUnit}</div><div class="k-lbl">${tr.kpiYears(Math.round(hitYears.size/15*100))}</div></div>
+      <div class="kpi-card"><div class="k-val">${allQs.length} ${tr.qUnit}</div><div class="k-lbl">${tr.kpiTotalQs}</div></div>
+      <div class="kpi-card"><div class="k-val">${secACount} ${tr.qUnit}</div><div class="k-lbl">${tr.kpiSecA}</div></div>
+      <div class="kpi-card"><div class="k-val">${secBCount} ${tr.qUnit}</div><div class="k-lbl">${tr.kpiSecB}</div></div>
+    </div>
+
+    <div style="font-size:0.83rem; color:var(--text-muted); margin-bottom:6px; font-weight:600;">
+      ${tr.timelineHint}
+    </div>
+    <div class="timeline-strip">${timelineHtml}</div>
+
+    <div class="q-list">
+      ${displayQs.map(q => renderQuestionCard(q, true)).join('')}
+    </div>
+  `;
+  renderMathIn(detail);
+}
+
+function selectTopic(id) {
+  state.selectedTopic = id;
+  state.selectedTopicYear = null;
+  renderTopicView();
+}
+function toggleTopicYear(y) {
+  state.selectedTopicYear = (state.selectedTopicYear === y) ? null : y;
+  renderTopicView();
+}
+function toggleTopicSort() {
+  state.topicSortDesc = !state.topicSortDesc;
+  renderTopicView();
+}
+
+// Render Year Explorer
+function renderYearView() {
+  const tr = T();
+  const yearBar = document.getElementById('yearBar');
+  yearBar.innerHTML = YEARS.slice().reverse().map(y =>
+    `<button class="year-btn ${state.selectedYear === y ? 'active' : ''}" onclick="selectYear(${y})">${y}</button>`
+  ).join('');
+
+  const qs = QUESTIONS.filter(q => q.y === state.selectedYear).sort((a, b) => a.q - b.q);
+  const secA = qs.filter(q => q.s === 'A');
+  const secB = qs.filter(q => q.s === 'B');
+  const marksA = secA.reduce((s, q) => s + q.m, 0);
+  const marksB = secB.reduce((s, q) => s + q.m, 0);
+
+  const panel = document.getElementById('yearDetailPanel');
+  panel.innerHTML = `
+    <div class="panel-header">
+      <div>
+        <h2>${tr.yearPaperTitle(state.selectedYear)}</h2>
+        <div class="en-sub">${tr.yearPaperSub(qs.length, secA[secA.length-1].q, secB[0].q, secB[secB.length-1].q, marksA + marksB)}</div>
+      </div>
+    </div>
+
+    <div class="section-divider">
+      ${tr.secALong}
+      <span class="pill badge-sec A">${secA.length} ${tr.qUnit} · ${marksA} ${tr.markUnit}</span>
+    </div>
+    <div class="q-list">
+      ${secA.map(q => renderQuestionCard(q, false)).join('')}
+    </div>
+
+    <div class="section-divider">
+      ${tr.secBLong}
+      <span class="pill badge-sec B">${secB.length} ${tr.qUnit} · ${marksB} ${tr.markUnit}</span>
+    </div>
+    <div class="q-list">
+      ${secB.map(q => renderQuestionCard(q, false)).join('')}
+    </div>
+  `;
+  renderMathIn(panel);
+}
+
+function selectYear(y) {
+  state.selectedYear = y;
+  renderYearView();
+}
+
+function renderQuestionCard(q, showYear = true) {
+  const tr = T();
+  const tagsHtml = q.t.map(tid =>
+    `<button class="tag-btn" onclick="jumpToTopic('${tid}')">${topicName(topicMap[tid])}</button>`
+  ).join('');
+  const qLabel = showYear
+    ? (state.lang === 'zh' ? `${q.y} 年 Q${q.q}` : `${q.y} Q${q.q}`)
+    : `Q${q.q}`;
+  return `
+    <div class="q-card">
+      <div>
+        <div class="q-card-top">
+          <span class="q-card-id">${qLabel}</span>
+          <div class="q-card-meta">
+            <span class="badge-sec ${q.s}">${q.s === 'A' ? tr.secAShort : tr.secBShort}</span>
+            <span class="badge-marks">${q.m} ${tr.markUnit}</span>
+          </div>
+        </div>
+        <p class="q-card-desc" style="margin-top:8px;">${escapeHtml(qDesc(q))}</p>
+      </div>
+      <div class="q-card-tags">${tagsHtml}</div>
+    </div>
+  `;
+}
+
+// Navigation helpers
+function jumpToTopic(topicId) {
+  closeModal();
+  clearSearch();
+  state.selectedTopic = topicId;
+  state.selectedTopicYear = null;
+  switchView('topic');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function jumpToYear(y) {
+  closeModal();
+  clearSearch();
+  state.selectedYear = y;
+  switchView('year');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Modal
+let currentModalQ = null;
+function openModal(y, qNum) {
+  const tr = T();
+  const q = QUESTIONS.find(item => item.y === y && item.q === qNum);
+  if (!q) return;
+  currentModalQ = q;
+  document.getElementById('modalTitle').textContent = tr.modalTitle(q.y, q.q);
+  document.getElementById('modalBadges').innerHTML = `
+    <span class="badge-sec ${q.s}">${q.s === 'A' ? tr.secALong : tr.secBLong}</span>
+    <span class="badge-marks">${q.m} ${tr.markUnit}</span>
+  `;
+  const descEl = document.getElementById('modalDesc');
+  descEl.innerHTML = escapeHtml(qDesc(q));
+  renderMathIn(descEl);
+
+  document.getElementById('modalTags').innerHTML = q.t.map(tid =>
+    `<button class="tag-btn" onclick="jumpToTopic('${tid}')">${topicName(topicMap[tid])}</button>`
+  ).join('');
+  document.getElementById('qModal').classList.add('open');
+}
+function closeModal() {
+  document.getElementById('qModal').classList.remove('open');
+}
+document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
+document.getElementById('modalOkBtn').addEventListener('click', closeModal);
+document.getElementById('modalGoYear').addEventListener('click', () => {
+  if (currentModalQ) jumpToYear(currentModalQ.y);
+});
+document.getElementById('qModal').addEventListener('click', (e) => {
+  if (e.target.id === 'qModal') closeModal();
+});
+
+// Global Bilingual Search
+const searchInput = document.getElementById('globalSearch');
+const clearBtn = document.getElementById('clearSearch');
+const searchWrap = document.getElementById('searchResultsWrap');
+const searchList = document.getElementById('searchResultsList');
+const searchTitle = document.getElementById('searchResultsTitle');
+
+function runSearch() {
+  const tr = T();
+  const raw = searchInput.value.trim();
+  const kw = raw.toLowerCase();
+  clearBtn.style.display = kw ? 'block' : 'none';
+  if (!kw) {
+    searchWrap.classList.remove('active');
+    return;
+  }
+  const matches = QUESTIONS.filter(q => {
+    const topicNames = q.t.map(tid => `${topicMap[tid].zh} ${topicMap[tid].en}`).join(' ');
+    const hay = `${q.y} q${q.q} ${q.zh} ${q.en} ${plainText(q.zh)} ${plainText(q.en)} ${topicNames}`.toLowerCase();
+    return kw.split(/\s+/).every(part => hay.includes(part));
+  }).sort((a, b) => b.y - a.y || a.q - b.q);
+
+  searchTitle.textContent = tr.searchTitle(raw, matches.length);
+  searchList.innerHTML = matches.length
+    ? matches.map(q => renderQuestionCard(q, true)).join('')
+    : `<p style="color:var(--text-muted); margin:8px 0;">${tr.searchEmpty}</p>`;
+  searchWrap.classList.add('active');
+  renderMathIn(searchList);
+}
+
+searchInput.addEventListener('input', runSearch);
+function clearSearch() {
+  searchInput.value = '';
+  clearBtn.style.display = 'none';
+  searchWrap.classList.remove('active');
+}
+clearBtn.addEventListener('click', clearSearch);
+document.getElementById('closeSearchBtn').addEventListener('click', clearSearch);
+
+// Init
+setLang(state.lang);
+</script>
+</body>
+</html>
